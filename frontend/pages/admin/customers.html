@@ -1,0 +1,231 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customers Management — Skinora Admin</title>
+  <link rel="stylesheet" href="/src/css/input.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:ital,opsz,wght@0,5..1200,400..600;1,5..1200,400..500&amp;family=Poppins:wght@400;500;600&amp;family=Source+Code+Pro:wght@400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .icon-light {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="bg-cream text-dark-brown font-body antialiased selection:bg-warm-beige selection:text-dark-brown">
+  <div class="min-h-screen flex bg-cream text-dark-brown overflow-x-hidden" data-stitch-vh="min-h-screen===min-h-screen">
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" class="hidden fixed inset-0 z-40 bg-dark-brown/40 lg:hidden"></div>
+
+    <!-- 2. Sidebar Navigation (Exact Admin Shell, Customers Active) -->
+    <aside id="admin-sidebar" aria-label="Admin Navigation" class="fixed inset-y-0 left-0 z-50 w-64 bg-warm-beige border-r border-outline-variant flex flex-col justify-between transform -translate-x-full lg:translate-x-0 lg:static lg:shrink-0 transition-transform duration-drawer-enter ease-drawer-enter min-h-screen" data-stitch-vh="min-h-screen===min-h-screen">
+      <div class="flex flex-col gap-gutter-xl p-gutter-lg">
+        <!-- Brand Header -->
+        <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-md">
+          <a href="/pages/admin/dashboard.html" class="flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+            <span class="font-headline text-headline-md text-dark-brown tracking-tight" data-design-text-token="headline-md">Skinora</span>
+            <span class="font-body text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Admin Studio</span>
+          </a>
+          <button type="button" id="sidebar-close-btn" aria-label="Close navigation menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-full text-dark-brown hover:bg-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined icon-light text-headline-sm">close</span>
+          </button>
+        </div>
+
+        <!-- Navigation Links -->
+        <nav class="flex flex-col gap-gutter-xs" aria-label="Dashboard sections">
+          <a href="/pages/admin/dashboard.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-dark-brown hover:bg-cream transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined icon-light text-title-md" aria-hidden="true">dashboard</span>
+            <span class="font-body text-label-lg" data-design-text-token="label-lg">Overview</span>
+          </a>
+
+          <a href="/pages/admin/products.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-dark-brown hover:bg-cream transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined icon-light text-title-md" aria-hidden="true">inventory_2</span>
+            <span class="font-body text-label-lg" data-design-text-token="label-lg">Products</span>
+          </a>
+
+          <a href="/pages/admin/orders.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-dark-brown hover:bg-cream transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined icon-light text-title-md" aria-hidden="true">receipt_long</span>
+            <span class="font-body text-label-lg" data-design-text-token="label-lg">Orders</span>
+          </a>
+
+          <a href="#top" aria-current="page" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded bg-primary text-on-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined icon-light text-title-md" aria-hidden="true">group</span>
+            <span class="font-body text-label-lg" data-design-text-token="label-lg">Customers</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Sidebar Bottom: Logout -->
+      <div class="p-gutter-lg border-t border-outline-variant">
+        <a href="/pages/admin/login.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-muted hover:text-dark-brown hover:bg-cream transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined icon-light text-title-md" aria-hidden="true">logout</span>
+          <span class="font-body text-label-lg" data-design-text-token="label-lg">Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Dashboard Area -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- 3. Page Header -->
+      <header id="top" class="sticky top-0 z-30 bg-cream border-b border-outline-variant">
+        <div class="max-w-7xl mx-auto px-page-margin sm:px-gutter-xl py-gutter-md flex items-center gap-gutter-md">
+          <button type="button" id="sidebar-open-btn" aria-label="Open navigation menu" aria-controls="admin-sidebar" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-outline-variant bg-white text-dark-brown hover:bg-warm-beige focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary shrink-0">
+            <span class="material-symbols-outlined icon-light text-headline-sm">menu</span>
+          </button>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 class="font-headline text-headline-lg-mobile md:text-headline-md text-dark-brown" data-design-text-token="headline-md">Customers Management</h1>
+            <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">View and manage your store customers.</p>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 max-w-7xl w-full mx-auto px-page-margin sm:px-gutter-xl py-gutter-xl flex flex-col gap-gutter-lg">
+
+        <!-- 4. Search and Sorting Toolbar -->
+        <section aria-label="Search and sort customers" class="bg-white border border-outline-variant rounded-md p-gutter-md shadow-sm">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-end">
+            <!-- Search by Name or Email -->
+            <div class="md:col-span-8 flex flex-col gap-gutter-xs">
+              <label for="customer-search" class="font-body text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Search Customers</label>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined icon-light text-title-md text-on-surface-muted absolute left-gutter-md pointer-events-none" aria-hidden="true">search</span>
+                <input id="customer-search" type="search" placeholder="Search by customer name or email address..." class="w-full rounded border border-outline-variant bg-cream pl-11 pr-gutter-md py-gutter-sm font-body text-body-md text-dark-brown placeholder:text-on-surface-muted focus:border-primary focus:ring-0 focus:outline-none transition-colors duration-state-change ease-state-change">
+              </div>
+            </div>
+
+            <!-- Sort By -->
+            <div class="md:col-span-4 flex flex-col gap-gutter-xs">
+              <label for="customer-sort" class="font-body text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Sort By</label>
+              <select id="customer-sort" class="w-full rounded border border-outline-variant bg-cream px-gutter-md py-gutter-sm font-body text-body-md text-dark-brown focus:border-primary focus:ring-0 focus:outline-none transition-colors duration-state-change ease-state-change">
+                <option value="newest">Newest Customers</option>
+                <option value="oldest">Oldest Customers</option>
+                <option value="most-orders">Most Orders</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <!-- Customers Count -->
+        <div class="flex items-center justify-between gap-gutter-md">
+          <p id="customers-count-label" class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">Loading customers...</p>
+        </div>
+
+        <!-- 5. Customers Grid (3 per row Desktop, 1 per row Mobile, Cards NOT Table, No Profile Pictures) -->
+        <section id="customers-grid" aria-label="Registered customers" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+        </section>
+
+        <!-- 7. Empty State -->
+        <section id="empty-state" class="hidden bg-white border border-outline-variant rounded-md p-gutter-xl shadow-sm text-center flex flex-col items-center gap-gutter-md">
+          <div class="w-16 h-16 rounded-full bg-warm-beige border border-outline-variant flex items-center justify-center">
+            <span class="material-symbols-outlined icon-light text-headline-md text-dark-brown" aria-hidden="true">group</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs max-w-md">
+            <h2 class="font-headline text-headline-sm text-dark-brown" data-design-text-token="headline-sm">No customers found.</h2>
+            <p class="font-body text-body-md text-on-surface-muted text-pretty" data-design-text-token="body-md">
+              No registered customers match your current search query.
+            </p>
+          </div>
+          <button type="button" id="reset-search-btn" class="inline-flex items-center justify-center bg-transparent text-dark-brown border border-outline hover:bg-warm-beige px-gutter-lg py-gutter-sm rounded transition-colors duration-state-change ease-state-change">
+            <span class="font-body text-label-lg" data-design-text-token="label-lg">Reset Search</span>
+          </button>
+        </section>
+
+      </main>
+    </div>
+
+    <!-- 6. Large Customer Details Modal -->
+    <div id="customer-details-modal" class="hidden fixed inset-0 z-50 items-center justify-center p-gutter-sm sm:p-gutter-md" role="dialog" aria-modal="true" aria-labelledby="modal-customer-name">
+      <button type="button" id="modal-backdrop" aria-label="Close customer details" class="fixed inset-0 bg-dark-brown/40"></button>
+
+      <div class="relative z-10 w-full max-h-[calc(100dvh-16px)] sm:max-h-[90vh] max-w-3xl bg-cream border border-outline-variant rounded-lg flex flex-col overflow-hidden">
+        <!-- Modal Header -->
+        <div class="flex shrink-0 items-center justify-between gap-gutter-md px-gutter-md sm:px-gutter-lg py-gutter-md border-b border-outline-variant bg-warm-beige">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 id="modal-customer-name" class="font-headline text-headline-sm text-dark-brown break-words" data-design-text-token="headline-sm">Customer Details</h2>
+            <span id="modal-customer-email" class="font-body text-body-sm text-on-surface-muted break-all" data-design-text-token="body-sm"></span>
+          </div>
+          <button type="button" id="modal-close-icon" aria-label="Close customer details" class="inline-flex items-center justify-center w-9 h-9 rounded-full text-dark-brown hover:bg-cream">
+            <span class="material-symbols-outlined icon-light text-headline-sm">close</span>
+          </button>
+        </div>
+
+        <!-- Modal Body -->
+        <div class="min-h-0 flex-1 overflow-y-auto overscroll-contain p-gutter-md sm:p-gutter-lg flex flex-col gap-gutter-md sm:gap-gutter-lg">
+
+          <!-- Customer Information -->
+          <div class="bg-white border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+            <h3 class="font-headline text-headline-sm text-dark-brown border-b border-outline-variant pb-gutter-xs" data-design-text-token="headline-sm">Customer Information</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md pt-gutter-xs">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-body text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Full Name</span>
+                <span id="info-full-name" class="font-body text-body-md text-dark-brown" data-design-text-token="body-md">—</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-body text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Email Address</span>
+                <span id="info-email" class="font-body text-body-md text-dark-brown break-all" data-design-text-token="body-md">—</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-body text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Registration Date</span>
+                <span id="info-registered" class="font-body text-body-md text-dark-brown tabular-nums" data-design-text-token="body-md">—</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Order Statistics -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-md">
+            <div class="bg-white border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+              <span class="font-body text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Total Orders</span>
+              <span id="stat-total-orders" class="font-headline text-headline-sm text-dark-brown tabular-nums" data-design-text-token="headline-sm">0</span>
+            </div>
+            <div class="bg-white border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+              <span class="font-body text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Delivered Orders</span>
+              <span id="stat-delivered-orders" class="font-headline text-headline-sm text-dark-brown tabular-nums" data-design-text-token="headline-sm">0</span>
+            </div>
+            <div class="bg-white border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+              <span class="font-body text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Cancelled Orders</span>
+              <span id="stat-cancelled-orders" class="font-headline text-headline-sm text-dark-brown tabular-nums" data-design-text-token="headline-sm">0</span>
+            </div>
+            <div class="bg-warm-beige border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+              <span class="font-body text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Total Spent</span>
+              <span id="stat-total-spent" class="font-headline text-headline-sm text-dark-brown tabular-nums" data-design-text-token="headline-sm">EGP 0</span>
+            </div>
+          </div>
+
+          <!-- Customer Orders (Compact Cards, NOT Table) -->
+          <div class="flex flex-col gap-gutter-sm">
+            <h3 class="font-headline text-headline-sm text-dark-brown" data-design-text-token="headline-sm">Customer Orders</h3>
+            <div id="modal-orders-list" class="flex flex-col gap-gutter-sm"></div>
+          </div>
+
+        </div>
+
+        <!-- Modal Footer -->
+        <div class="shrink-0 border-t border-outline-variant px-gutter-md sm:px-gutter-lg py-gutter-sm sm:py-gutter-md flex justify-end bg-cream">
+          <button type="button" id="modal-close-btn" class="inline-flex items-center justify-center bg-primary text-on-primary hover:bg-primary-hover px-gutter-xl py-gutter-sm rounded transition-colors duration-state-change ease-state-change">
+            <span class="font-body text-label-lg" data-design-text-token="label-lg">Close</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script type="module" src="../../src/js/pages/admin/customers.js"></script>
+  <script type="module" src="../../src/js/services/logout-links.js"></script>
+
+
+</body></html>

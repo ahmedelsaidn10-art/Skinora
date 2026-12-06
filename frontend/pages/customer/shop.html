@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop | Skinora Skincare</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:ital,opsz,wght@0,5..1200,400..600;1,5..1200,400..500&amp;family=Poppins:wght@400;500;600&amp;family=Source+Code+Pro:wght@400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {display:inline-block;width:1em;height:1em;line-height:1!important;box-sizing:content-box;overflow:hidden;white-space:nowrap;direction:ltr;vertical-align:middle}
+    .icon-light {font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 24}
+    .icon-filled {font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24}
+  </style>
+  <link rel="stylesheet" href="/src/css/input.css">
+</head>
+<body class="bg-cream text-dark-brown font-body antialiased selection:bg-warm-beige selection:text-dark-brown">
+  <div class="min-h-screen flex flex-col bg-cream text-dark-brown overflow-x-clip">
+    <div id="customer-navbar"></div>
+<main id="top" class="flex-1 pt-20">
+
+      <!-- 2. Page Header -->
+      <section class="w-full bg-warm-beige border-b border-outline-variant py-section-sm">
+        <div class="max-w-7xl mx-auto px-page-margin sm:px-gutter-xl flex flex-col items-center text-center gap-gutter-md">
+          <!-- Breadcrumb -->
+          <nav aria-label="Breadcrumb" class="flex items-center gap-gutter-xs font-body text-body-sm text-on-surface-muted">
+            <a href="/" class="hover:text-dark-brown transition-colors duration-state-change ease-state-change" data-design-text-token="body-sm">Home</a>
+            <span aria-hidden="true">/</span>
+            <span class="text-dark-brown" aria-current="page" data-design-text-token="body-sm">Shop</span>
+          </nav>
+
+          <h1 class="font-headline text-display-lg-mobile md:text-display-lg text-dark-brown text-balance" data-design-text-token="display-lg">Explore Our Collection</h1>
+
+          <p class="font-body text-body-lg text-on-surface-muted max-w-prose text-pretty" data-design-text-token="body-lg">
+            Discover our carefully curated collection of skincare products, selected to bring your everyday skincare essentials.
+          </p>
+
+          <!-- Subtle Featured Visual Element -->
+          <div class="flex items-center justify-center gap-gutter-md pt-gutter-xs w-48" aria-hidden="true">
+            <span class="h-px flex-1 bg-outline"></span>
+            <span class="material-symbols-outlined icon-light text-title-md text-dark-brown">spa</span>
+            <span class="h-px flex-1 bg-outline"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Main Shop Layout (Two-Column Desktop / Drawer Mobile) -->
+      <section class="w-full bg-cream py-section-sm lg:py-section-lg">
+        <div class="max-w-7xl mx-auto px-page-margin sm:px-gutter-xl">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+            <!-- 4. Desktop Filters Sidebar -->
+            <aside aria-label="Product filters" class="hidden lg:block lg:col-span-3 bg-white border border-outline-variant rounded-md p-gutter-lg">
+              <div class="flex flex-col gap-gutter-lg" id="desktop-filters-panel">
+                <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-md">
+                  <h2 class="font-headline text-headline-sm text-dark-brown" data-design-text-token="headline-sm">Filters</h2>
+                  <button type="button" class="reset-filters-btn font-body text-body-sm text-on-surface-muted hover:text-dark-brown underline underline-offset-4 transition-colors duration-state-change ease-state-change" data-design-text-token="body-sm">Reset Filters</button>
+                </div>
+
+                <!-- Search -->
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="desktop-filter-search" class="font-body text-label-sm text-dark-brown" data-design-text-token="label-sm">Search</label>
+                  <div class="relative flex items-center">
+                    <span class="material-symbols-outlined icon-light text-title-md text-on-surface-muted absolute left-gutter-md pointer-events-none" aria-hidden="true">search</span>
+                    <input id="desktop-filter-search" type="search" placeholder="Search skincare products..." class="filter-search-input w-full bg-cream text-dark-brown placeholder:text-on-surface-muted border border-outline-variant rounded pl-10 pr-gutter-md py-gutter-sm font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change ease-state-change">
+                  </div>
+                </div>
+
+                <!-- Category -->
+
+                <fieldset class="flex flex-col gap-gutter-sm border-t border-outline-variant pt-gutter-md">
+                  <legend class="font-body text-label-lg text-dark-brown">Skin Type</legend>
+                  <label class="flex items-center gap-gutter-sm font-body text-body-md text-on-surface-muted"><input class="skin-type-filter accent-primary" type="checkbox" value="Oily Skin"> Oily Skin</label>
+                  <label class="flex items-center gap-gutter-sm font-body text-body-md text-on-surface-muted"><input class="skin-type-filter accent-primary" type="checkbox" value="Dry Skin"> Dry Skin</label>
+                  <label class="flex items-center gap-gutter-sm font-body text-body-md text-on-surface-muted"><input class="skin-type-filter accent-primary" type="checkbox" value="Combination Skin"> Combination Skin</label>
+                </fieldset>
+
+                <!-- Color -->
+
+                <!-- Price Range -->
+                <div class="flex flex-col gap-gutter-sm border-t border-outline-variant pt-gutter-md">
+                  <div class="flex items-center justify-between">
+                    <label for="desktop-price-range" class="font-body text-label-lg text-dark-brown" data-design-text-token="label-lg">Price Range</label>
+                    <span class="price-range-display font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">EGP 0 – EGP 2,000</span>
+                  </div>
+                  <input id="desktop-price-range" type="range" min="0" max="2000" step="50" value="2000" class="filter-price-slider w-full accent-primary cursor-pointer">
+                  <div class="flex items-center justify-between font-body text-label-sm text-on-surface-muted tabular-nums">
+                    <span>EGP 0</span>
+                    <span>EGP 2,000</span>
+                  </div>
+                </div>
+              </div>
+            </aside>
+
+            <!-- Right Column: Toolbar, Product Grid & Pagination -->
+            <div class="lg:col-span-9 flex flex-col gap-gutter-lg">
+
+              <!-- 5. Products Toolbar -->
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md pb-gutter-md border-b border-outline-variant">
+                <div class="flex items-center justify-between sm:justify-start gap-gutter-md">
+                  <!-- Mobile Filters Button -->
+                  <button type="button" id="mobile-filters-open" class="lg:hidden inline-flex items-center gap-gutter-sm bg-white text-dark-brown border border-outline-variant hover:bg-warm-beige px-gutter-md py-gutter-sm rounded transition-colors duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined icon-light text-title-md" aria-hidden="true">tune</span>
+                    <span class="font-body text-label-lg" data-design-text-token="label-lg">Filters</span>
+                  </button>
+
+                  <p id="products-count-text" class="font-body text-body-md text-on-surface-muted tabular-nums" data-design-text-token="body-md">
+                    Showing products
+                  </p>
+                </div>
+
+                <!-- Sort Dropdown -->
+                <div class="flex items-center gap-gutter-sm">
+                  <label for="sort-select" class="font-body text-body-sm text-on-surface-muted shrink-0" data-design-text-token="body-sm">Sort by</label>
+                  <select id="sort-select" class="bg-white text-dark-brown border border-outline-variant rounded px-gutter-md py-gutter-sm font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                    <option value="default">Default Sorting</option>
+                    <option value="price-asc">Price: Low to High</option>
+                    <option value="price-desc">Price: High to Low</option>
+                    <option value="newest">Newest First</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- 6. Products Grid (3 columns desktop, 1 column mobile) -->
+              <div id="products-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-stretch" aria-live="polite"></div>
+
+              <!-- Empty State when filters match nothing -->
+              <div id="empty-filter-state" class="hidden bg-white border border-outline-variant rounded-md p-gutter-xl text-center flex-col items-center gap-gutter-md">
+                <span class="material-symbols-outlined icon-light text-headline-lg text-on-surface-muted" aria-hidden="true">search_off</span>
+                <h3 class="font-headline text-headline-sm text-dark-brown" data-design-text-token="headline-sm">No matching products found</h3>
+                <p class="font-body text-body-md text-on-surface-muted max-w-md" data-design-text-token="body-md">Try clearing a few filters or widening your price range to explore more products.</p>
+                <button type="button" class="reset-filters-btn inline-flex items-center justify-center bg-primary text-on-primary hover:bg-primary-hover px-gutter-xl py-gutter-sm rounded transition-colors duration-state-change ease-state-change">
+                  <span class="font-body text-label-lg" data-design-text-token="label-lg">Reset Filters</span>
+                </button>
+              </div>
+
+              <!-- 7. Pagination -->
+              <nav id="products-pagination" aria-label="Pagination" class="flex items-center justify-center gap-gutter-sm pt-gutter-lg">
+                <button type="button" id="page-prev" aria-label="Previous page" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded border border-outline-variant bg-white text-dark-brown hover:bg-warm-beige disabled:opacity-40 transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined icon-light text-title-md" aria-hidden="true">chevron_left</span>
+                  <span class="font-body text-label-lg hidden sm:inline" data-design-text-token="label-lg">Previous</span>
+                </button>
+
+                <div id="pagination-pages" class="flex items-center gap-gutter-sm"></div>
+
+                <button type="button" id="page-next" aria-label="Next page" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded border border-outline-variant bg-white text-dark-brown hover:bg-warm-beige transition-colors duration-state-change ease-state-change">
+                  <span class="font-body text-label-lg hidden sm:inline" data-design-text-token="label-lg">Next</span>
+                  <span class="material-symbols-outlined icon-light text-title-md" aria-hidden="true">chevron_right</span>
+                </button>
+              </nav>
+
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+    <div id="mobile-filter-drawer" class="hidden fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-labelledby="mobile-drawer-title">
+          <div id="mobile-filter-backdrop" class="fixed inset-0 bg-dark-brown/40"></div>
+          <div class="fixed inset-y-0 left-0 w-full max-w-xs bg-cream border-r border-outline-variant flex flex-col z-10">
+            <div class="flex items-center justify-between px-gutter-lg py-gutter-md border-b border-outline-variant">
+              <h2 id="mobile-drawer-title" class="font-headline text-headline-sm text-dark-brown" data-design-text-token="headline-sm">Filters</h2>
+              <button type="button" id="mobile-filters-close" aria-label="Close filters" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-dark-brown hover:bg-warm-beige">
+                <span class="material-symbols-outlined icon-light text-headline-sm">close</span>
+              </button>
+            </div>
+    
+            <div class="flex-1 overflow-y-auto p-gutter-lg flex flex-col gap-gutter-lg">
+              <!-- Mobile Search -->
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="mobile-filter-search" class="font-body text-label-sm text-dark-brown" data-design-text-token="label-sm">Search</label>
+                <div class="relative flex items-center">
+                  <span class="material-symbols-outlined icon-light text-title-md text-on-surface-muted absolute left-gutter-md pointer-events-none" aria-hidden="true">search</span>
+                  <input id="mobile-filter-search" type="search" placeholder="Search skincare products..." class="filter-search-input w-full bg-white text-dark-brown placeholder:text-on-surface-muted border border-outline-variant rounded pl-10 pr-gutter-md py-gutter-sm font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                </div>
+              </div>
+    
+              <!-- Mobile Category -->
+    
+              <fieldset class="flex flex-col gap-gutter-sm border-t border-outline-variant pt-gutter-md">
+                <legend class="font-body text-label-lg text-dark-brown">Skin Type</legend>
+                <label class="flex items-center gap-gutter-sm font-body text-body-md text-on-surface-muted"><input class="skin-type-filter accent-primary" type="checkbox" value="Oily Skin"> Oily Skin</label>
+                <label class="flex items-center gap-gutter-sm font-body text-body-md text-on-surface-muted"><input class="skin-type-filter accent-primary" type="checkbox" value="Dry Skin"> Dry Skin</label>
+                <label class="flex items-center gap-gutter-sm font-body text-body-md text-on-surface-muted"><input class="skin-type-filter accent-primary" type="checkbox" value="Combination Skin"> Combination Skin</label>
+              </fieldset>
+    
+              <!-- Mobile Color -->
+    
+              <!-- Mobile Price -->
+              <div class="flex flex-col gap-gutter-sm border-t border-outline-variant pt-gutter-md">
+                <div class="flex items-center justify-between">
+                  <label for="mobile-price-range" class="font-body text-label-lg text-dark-brown" data-design-text-token="label-lg">Price Range</label>
+                  <span class="price-range-display font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">EGP 0 – EGP 2,000</span>
+                </div>
+                <input id="mobile-price-range" type="range" min="0" max="2000" step="50" value="2000" class="filter-price-slider w-full accent-primary cursor-pointer">
+              </div>
+            </div>
+    
+            <div class="p-gutter-lg border-t border-outline-variant bg-cream grid grid-cols-2 gap-gutter-sm">
+              <button type="button" class="reset-filters-btn inline-flex items-center justify-center bg-transparent text-dark-brown border border-outline hover:bg-warm-beige px-gutter-md py-gutter-sm rounded transition-colors duration-state-change ease-state-change">
+                <span class="font-body text-label-lg" data-design-text-token="label-lg">Reset</span>
+              </button>
+              <button type="button" id="mobile-filters-apply" class="inline-flex items-center justify-center bg-primary text-on-primary hover:bg-primary-hover px-gutter-md py-gutter-sm rounded transition-colors duration-state-change ease-state-change">
+                <span class="font-body text-label-lg" data-design-text-token="label-lg">Apply Filters</span>
+              </button>
+            </div>
+          </div>
+        </div>
+    
+        <!-- 8. Footer (Exact Homepage Shell) -->
+    <div id="customer-footer"></div>
+  </div>
+  <script type="module" src="/src/js/pages/customer/shop.js"></script>
+</body>
+</html>

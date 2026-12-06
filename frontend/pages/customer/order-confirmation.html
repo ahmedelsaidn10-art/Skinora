@@ -1,0 +1,48 @@
+﻿<!DOCTYPE html>
+<html lang="en" dir="ltr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Your Skinora order confirmation and delivery details."><title>Order Confirmation | Skinora</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:ital,opsz,wght@0,5..1200,400..600;1,5..1200,400..500&family=Poppins:wght@400;500;600&family=Source+Code+Pro:wght@400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined{display:inline-block;width:1em;height:1em;line-height:1!important;box-sizing:content-box;overflow:hidden;white-space:nowrap;direction:ltr;vertical-align:middle}.icon-light{font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 24}.icon-filled{font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24}</style>
+  <link rel="stylesheet" href="/src/css/input.css">
+</head>
+<body class="bg-cream text-dark-brown font-body antialiased selection:bg-warm-beige selection:text-dark-brown">
+<div class="min-h-screen flex flex-col bg-cream text-dark-brown overflow-x-clip">
+  <div id="customer-navbar"></div>
+  <main id="top" class="flex-1 pt-20">
+    <section class="w-full bg-warm-beige border-b border-outline-variant py-section-sm lg:py-section-lg">
+      <div class="max-w-3xl mx-auto px-page-margin sm:px-gutter-xl flex flex-col items-center text-center gap-gutter-md">
+        <div class="w-16 h-16 rounded-full bg-white border border-outline-variant flex items-center justify-center"><span class="material-symbols-outlined icon-filled text-headline-lg text-primary" aria-hidden="true">check_circle</span></div>
+        <h1 id="confirmation-title" class="font-headline text-headline-lg-mobile md:text-display-lg text-dark-brown text-balance">Your Order Has Been Placed!</h1>
+        <p id="confirmation-description" class="font-body text-body-lg text-on-surface-muted max-w-prose text-pretty">Thank you for shopping with Skinora. Your order has been successfully received.</p>
+        <div class="inline-flex items-center gap-gutter-sm bg-white border border-outline-variant rounded-full px-gutter-lg py-gutter-sm"><span class="font-body text-body-sm text-on-surface-muted">Order ID:</span><span id="order-id-text" class="font-mono text-mono-sm text-dark-brown tabular-nums">—</span><button type="button" id="copy-order-btn" aria-label="Copy Order ID" class="inline-flex items-center justify-center w-7 h-7 rounded-full text-dark-brown hover:bg-warm-beige focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors"><span id="copy-order-icon" class="material-symbols-outlined icon-light text-title-md" aria-hidden="true">content_copy</span></button></div>
+        <p id="copy-feedback" class="hidden font-body text-body-sm text-dark-brown" role="status">Order ID copied to clipboard.</p>
+      </div>
+    </section>
+    <section class="w-full bg-cream py-section-sm lg:py-section-lg">
+      <div class="max-w-5xl mx-auto px-page-margin sm:px-gutter-xl flex flex-col gap-gutter-xl">
+        <div id="order-unavailable" class="hidden bg-white border border-outline-variant rounded-md p-gutter-lg text-center" role="status"><p class="font-body text-body-md text-on-surface-muted">We couldn’t find this order. Sign in with the account used to place it, or return to the shop.</p><a href="/pages/customer/shop.html" class="inline-flex mt-gutter-md text-label-lg text-dark-brown underline">Continue shopping</a></div>
+        <div id="confirmation-content" class="flex flex-col gap-gutter-xl">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+            <article class="h-full bg-white border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm"><div class="flex items-center gap-gutter-xs text-on-surface-muted"><span class="material-symbols-outlined icon-light text-title-md" aria-hidden="true">receipt_long</span><span class="font-body text-label-sm">Order Number</span></div><p id="order-number-card" class="font-mono text-mono-sm text-dark-brown tabular-nums">—</p></article>
+            <article class="h-full bg-white border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm"><div class="flex items-center gap-gutter-xs text-on-surface-muted"><span class="material-symbols-outlined icon-light text-title-md" aria-hidden="true">calendar_today</span><span class="font-body text-label-sm">Order Date</span></div><p id="order-date" class="font-body text-body-md text-dark-brown tabular-nums">—</p></article>
+            <article class="h-full bg-white border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm"><div class="flex items-center gap-gutter-xs text-on-surface-muted"><span class="material-symbols-outlined icon-light text-title-md" aria-hidden="true">schedule</span><span class="font-body text-label-sm">Order Status</span></div><div><span id="order-status" class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-warm-beige border border-outline-variant font-body text-label-sm text-dark-brown">Pending</span></div></article>
+            <article class="h-full bg-white border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm"><div class="flex items-center gap-gutter-xs text-on-surface-muted"><span class="material-symbols-outlined icon-light text-title-md" aria-hidden="true">payments</span><span class="font-body text-label-sm">Payment Method</span></div><p class="font-body text-body-md text-dark-brown">Cash on Delivery (COD)</p></article>
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+            <section aria-labelledby="order-summary-heading" class="lg:col-span-7 bg-white border border-outline-variant rounded-md p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-lg">
+              <h2 id="order-summary-heading" class="font-headline text-headline-md text-dark-brown border-b border-outline-variant pb-gutter-md">Order Summary</h2><div id="confirmation-items" class="flex flex-col gap-gutter-md border-b border-outline-variant pb-gutter-lg"></div>
+              <dl class="flex flex-col gap-gutter-md"><div class="flex items-center justify-between gap-gutter-sm"><dt class="font-body text-body-md text-on-surface-muted">Subtotal</dt><dd id="confirmation-subtotal" class="font-body text-title-md text-dark-brown tabular-nums">EGP 0</dd></div><div class="flex items-center justify-between gap-gutter-sm"><dt class="font-body text-body-md text-on-surface-muted">Shipping Fee</dt><dd id="confirmation-shipping" class="font-body text-title-md text-dark-brown tabular-nums">EGP 70</dd></div><div class="border-t border-outline-variant pt-gutter-md flex items-baseline justify-between gap-gutter-sm"><dt class="font-headline text-headline-sm text-dark-brown">Total Amount</dt><dd id="confirmation-total" class="font-headline text-headline-md text-dark-brown tabular-nums">EGP 0</dd></div></dl>
+            </section>
+            <section id="delivery-info-section" aria-labelledby="delivery-info-heading" class="lg:col-span-5 bg-warm-beige border border-outline-variant rounded-md p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-lg"><h2 id="delivery-info-heading" class="font-headline text-headline-md text-dark-brown border-b border-outline-variant pb-gutter-md">Delivery Information</h2><dl class="flex flex-col gap-gutter-md"><div class="flex flex-col gap-gutter-xs"><dt class="font-body text-label-sm text-on-surface-muted">Customer Name</dt><dd id="delivery-name" class="font-body text-body-lg text-dark-brown">—</dd></div><div class="flex flex-col gap-gutter-xs"><dt class="font-body text-label-sm text-on-surface-muted">Phone Number</dt><dd id="delivery-phone" class="font-body text-body-lg text-dark-brown tabular-nums">—</dd></div><div class="flex flex-col gap-gutter-xs"><dt class="font-body text-label-sm text-on-surface-muted">Delivery Address</dt><dd id="delivery-address" class="font-body text-body-md text-dark-brown text-pretty">—</dd></div></dl></section>
+          </div>
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-gutter-md pt-gutter-sm"><a href="/pages/customer/my-orders.html" class="inline-flex items-center justify-center bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-cream px-gutter-xl py-gutter-md rounded transition-colors"><span class="font-body text-label-lg">View My Orders</span></a><a href="/pages/customer/shop.html" class="inline-flex items-center justify-center bg-transparent text-dark-brown border border-outline hover:bg-warm-beige focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-cream px-gutter-xl py-gutter-md rounded transition-colors"><span class="font-body text-label-lg">Continue Shopping</span></a></div>
+        </div>
+      </div>
+    </section>
+  </main><div id="customer-footer"></div>
+</div><script type="module" src="/src/js/pages/customer/order-confirmation.js"></script>
+</body></html>
+

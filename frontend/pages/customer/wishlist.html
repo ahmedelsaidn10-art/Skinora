@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Your favorite Skinora products, all in one place.">
+  <title>My Wishlist | Skinora</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:ital,opsz,wght@0,5..1200,400..600;1,5..1200,400..500&amp;family=Poppins:wght@400;500;600&amp;family=Source+Code+Pro:wght@400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display:inline-block; width:1em; height:1em; line-height:1!important; box-sizing:content-box; overflow:hidden; white-space:nowrap; direction:ltr; vertical-align:middle }
+    .icon-light { font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 24 }
+    .icon-filled { font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24 }
+  </style>
+  <link rel="stylesheet" href="/src/css/input.css">
+</head>
+<body class="bg-cream text-dark-brown font-body antialiased selection:bg-warm-beige selection:text-dark-brown">
+  <div class="min-h-screen flex flex-col bg-cream text-dark-brown overflow-x-clip">
+    <div id="customer-navbar"></div>
+
+    <main id="top" class="flex-1 pt-20">
+      <section class="w-full bg-warm-beige border-b border-outline-variant py-section-sm">
+        <div class="max-w-7xl mx-auto px-page-margin sm:px-gutter-xl flex flex-col gap-gutter-sm">
+          <nav aria-label="Breadcrumb" class="flex items-center gap-gutter-xs font-body text-body-sm text-on-surface-muted">
+            <a href="/" class="hover:text-dark-brown transition-colors">Home</a>
+            <span aria-hidden="true">/</span>
+            <span class="text-dark-brown" aria-current="page">Wishlist</span>
+          </nav>
+          <h1 class="font-headline text-headline-lg-mobile md:text-headline-lg text-dark-brown text-balance">My Wishlist</h1>
+          <p class="font-body text-body-lg text-on-surface-muted max-w-prose text-pretty">Your favorite products, all in one place.</p>
+        </div>
+      </section>
+
+      <section class="w-full bg-cream py-section-sm lg:py-section-lg" aria-label="Saved products">
+        <div class="max-w-7xl mx-auto px-page-margin sm:px-gutter-xl">
+          <div id="wishlist-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-stretch" aria-live="polite"></div>
+
+          <div id="empty-wishlist-view" class="hidden max-w-lg mx-auto py-section-sm text-center flex-col items-center gap-gutter-lg">
+            <div class="w-24 h-24 rounded-full bg-warm-beige border border-outline-variant flex items-center justify-center" aria-hidden="true">
+              <span class="material-symbols-outlined icon-light text-4xl">favorite</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-dark-brown text-balance">Your Wishlist is Empty</h2>
+              <p class="font-body text-body-lg text-on-surface-muted text-pretty">Save your favorite products and find them here whenever you need them.</p>
+            </div>
+            <a href="/pages/customer/shop.html" class="inline-flex items-center justify-center bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-cream px-gutter-xl py-gutter-md rounded transition-colors">
+              <span class="font-body text-label-lg">Explore Products</span>
+            </a>
+          </div>
+          <p id="wishlist-feedback" class="sr-only" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+    </main>
+
+    <div id="customer-footer"></div>
+  </div>
+  <script type="module" src="/src/js/pages/customer/wishlist.js"></script>
+</body>
+</html>

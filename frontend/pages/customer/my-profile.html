@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en" dir="ltr" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f8f4ee" />
+    <meta name="description" content="Manage your Skinora profile and account settings." />
+    <title>My Profile | Skinora</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair:ital,opsz,wght@0,5..1200,400..600;1,5..1200,400..500&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
+    <link rel="stylesheet" href="/src/css/input.css" />
+    <style>.material-symbols-outlined{display:inline-block;width:1em;height:1em;line-height:1!important;box-sizing:content-box;overflow:hidden;white-space:nowrap;direction:ltr;vertical-align:middle}.icon-light{font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 24}</style>
+  </head>
+  <body class="bg-cream text-dark-brown font-body antialiased selection:bg-warm-beige selection:text-dark-brown">
+    <div class="min-h-screen flex flex-col bg-cream overflow-x-clip">
+      <div id="customer-navbar"></div>
+      <main id="top" class="flex-1 pt-20">
+        <section class="w-full bg-warm-beige border-b border-outline-variant py-section-sm">
+          <div class="max-w-3xl mx-auto px-page-margin sm:px-gutter-xl flex flex-col gap-gutter-sm">
+            <nav aria-label="Breadcrumb" class="flex items-center gap-gutter-xs font-body text-body-sm text-on-surface-muted"><a href="/" class="hover:text-dark-brown">Home</a><span aria-hidden="true">/</span><span class="text-dark-brown" aria-current="page">My Profile</span></nav>
+            <h1 class="font-headline text-headline-lg-mobile md:text-headline-lg text-dark-brown">My Account</h1>
+            <p class="font-body text-body-lg text-on-surface-muted max-w-prose">Manage your personal information and account settings.</p>
+          </div>
+        </section>
+
+        <section class="w-full bg-cream py-section-sm lg:py-section-lg">
+          <div class="max-w-3xl mx-auto px-page-margin sm:px-gutter-xl flex flex-col gap-gutter-lg">
+            <article class="bg-white border border-outline-variant rounded-md p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-lg">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md border-b border-outline-variant pb-gutter-md">
+                <div class="flex flex-col gap-gutter-xs"><h2 class="font-headline text-headline-sm text-dark-brown">Profile Information</h2><p class="font-body text-body-sm text-on-surface-muted">Your personal details associated with your Skinora account.</p></div>
+                <button type="button" id="edit-name-btn" class="inline-flex items-center justify-center gap-gutter-xs bg-transparent text-dark-brown border border-outline hover:bg-warm-beige focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary px-gutter-lg py-gutter-sm rounded transition-colors self-start sm:self-auto"><span class="material-symbols-outlined icon-light text-title-md" aria-hidden="true">edit</span><span class="font-body text-label-lg">Edit Name</span></button>
+              </div>
+              <div id="profile-read-view" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg">
+                <div class="flex flex-col gap-gutter-xs"><span class="font-body text-label-sm text-on-surface-muted">Full Name</span><p id="display-full-name" class="font-body text-body-lg text-dark-brown">Skinora Customer</p></div>
+                <div class="flex flex-col gap-gutter-xs"><span class="font-body text-label-sm text-on-surface-muted">Email Address</span><p id="display-email" class="font-body text-body-lg text-dark-brown">Not connected</p><span class="font-body text-body-sm text-on-surface-muted">Email address cannot be changed.</span></div>
+              </div>
+              <form id="edit-name-form" novalidate class="hidden flex-col gap-gutter-md">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg">
+                  <div class="flex flex-col gap-gutter-xs"><label for="edit-full-name-input" class="font-body text-label-lg text-dark-brown">Full Name</label><input id="edit-full-name-input" name="fullName" type="text" autocomplete="name" aria-describedby="edit-name-error" class="w-full rounded border border-outline-variant bg-cream px-gutter-md py-gutter-sm font-body text-body-md text-dark-brown focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"><p id="edit-name-error" class="hidden font-body text-body-sm text-error" role="alert">Please enter your full name.</p></div>
+                  <div class="flex flex-col gap-gutter-xs"><label for="readonly-email-input" class="font-body text-label-lg text-dark-brown">Email Address</label><input id="readonly-email-input" type="email" value="" placeholder="Not connected" readonly aria-readonly="true" class="w-full rounded border border-outline-variant bg-warm-beige px-gutter-md py-gutter-sm font-body text-body-md text-on-surface-muted cursor-not-allowed"></div>
+                </div>
+                <div class="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-gutter-sm pt-gutter-xs"><button type="button" id="cancel-edit-name-btn" class="inline-flex items-center justify-center bg-transparent text-dark-brown border border-outline hover:bg-warm-beige px-gutter-lg py-gutter-sm rounded"><span class="font-body text-label-lg">Cancel</span></button><button type="submit" class="inline-flex items-center justify-center bg-primary text-on-primary hover:bg-primary-hover px-gutter-xl py-gutter-sm rounded"><span class="font-body text-label-lg">Save Changes</span></button></div>
+              </form>
+              <div id="profile-save-feedback" class="hidden rounded border border-outline bg-warm-beige px-gutter-md py-gutter-sm items-center gap-gutter-sm" role="status" aria-live="polite"><span class="material-symbols-outlined icon-light text-title-md" aria-hidden="true">info</span><span data-feedback-text class="font-body text-body-sm text-dark-brown"></span></div>
+            </article>
+
+            <article class="bg-white border border-outline-variant rounded-md p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-xs border-b border-outline-variant pb-gutter-md"><h2 class="font-headline text-headline-sm text-dark-brown">Change Password</h2><p class="font-body text-body-sm text-on-surface-muted">Update your password regularly to keep your account secure.</p></div>
+              <form id="change-password-form" novalidate class="flex flex-col gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs"><label for="current-password" class="font-body text-label-lg text-dark-brown">Current Password</label><div class="relative flex items-center"><span class="material-symbols-outlined icon-light text-title-md text-on-surface-muted absolute left-gutter-md pointer-events-none" aria-hidden="true">lock</span><input id="current-password" name="currentPassword" type="password" autocomplete="current-password" placeholder="Enter current password" aria-describedby="current-password-error" class="w-full rounded border border-outline-variant bg-cream pl-11 pr-11 py-gutter-sm font-body text-body-md text-dark-brown placeholder:text-on-surface-muted focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"><button type="button" data-toggle-password="current-password" aria-label="Show current password" aria-pressed="false" class="absolute right-gutter-sm inline-flex items-center justify-center w-8 h-8 rounded-full text-on-surface-muted hover:text-dark-brown focus-visible:ring-2 focus-visible:ring-primary"><span class="material-symbols-outlined icon-light text-title-md" aria-hidden="true">visibility</span></button></div><p id="current-password-error" class="hidden font-body text-body-sm text-error" role="alert">Please enter your current password.</p></div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                  <div class="flex flex-col gap-gutter-xs"><label for="new-password" class="font-body text-label-lg text-dark-brown">New Password</label><div class="relative flex items-center"><span class="material-symbols-outlined icon-light text-title-md text-on-surface-muted absolute left-gutter-md pointer-events-none" aria-hidden="true">lock</span><input id="new-password" name="newPassword" type="password" autocomplete="new-password" placeholder="At least 8 characters, including a number" aria-describedby="new-password-error" class="w-full rounded border border-outline-variant bg-cream pl-11 pr-11 py-gutter-sm font-body text-body-md text-dark-brown placeholder:text-on-surface-muted focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"><button type="button" data-toggle-password="new-password" aria-label="Show new password" aria-pressed="false" class="absolute right-gutter-sm inline-flex items-center justify-center w-8 h-8 rounded-full text-on-surface-muted hover:text-dark-brown focus-visible:ring-2 focus-visible:ring-primary"><span class="material-symbols-outlined icon-light text-title-md" aria-hidden="true">visibility</span></button></div><p id="new-password-error" class="hidden font-body text-body-sm text-error" role="alert">Use at least 8 characters, including 1 number.</p></div>
+                  <div class="flex flex-col gap-gutter-xs"><label for="confirm-new-password" class="font-body text-label-lg text-dark-brown">Confirm New Password</label><div class="relative flex items-center"><span class="material-symbols-outlined icon-light text-title-md text-on-surface-muted absolute left-gutter-md pointer-events-none" aria-hidden="true">lock</span><input id="confirm-new-password" name="confirmNewPassword" type="password" autocomplete="new-password" placeholder="Re-enter new password" aria-describedby="confirm-new-password-error" class="w-full rounded border border-outline-variant bg-cream pl-11 pr-11 py-gutter-sm font-body text-body-md text-dark-brown placeholder:text-on-surface-muted focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"><button type="button" data-toggle-password="confirm-new-password" aria-label="Show confirm new password" aria-pressed="false" class="absolute right-gutter-sm inline-flex items-center justify-center w-8 h-8 rounded-full text-on-surface-muted hover:text-dark-brown focus-visible:ring-2 focus-visible:ring-primary"><span class="material-symbols-outlined icon-light text-title-md" aria-hidden="true">visibility</span></button></div><p id="confirm-new-password-error" class="hidden font-body text-body-sm text-error" role="alert">Passwords do not match.</p></div>
+                </div>
+                <div id="password-save-feedback" class="hidden rounded border border-outline bg-warm-beige px-gutter-md py-gutter-sm items-center gap-gutter-sm" role="status" aria-live="polite"><span class="material-symbols-outlined icon-light text-title-md" aria-hidden="true">info</span><span data-feedback-text class="font-body text-body-sm text-dark-brown"></span></div>
+                <div class="flex justify-end pt-gutter-xs"><button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center bg-primary text-on-primary hover:bg-primary-hover px-gutter-xl py-gutter-sm rounded"><span class="font-body text-label-lg">Update Password</span></button></div>
+              </form>
+            </article>
+
+            <article class="bg-white border border-outline-variant rounded-md p-gutter-lg sm:p-gutter-xl flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md"><div class="flex flex-col gap-gutter-xs"><h2 class="font-headline text-headline-sm text-dark-brown">My Orders</h2><p class="font-body text-body-md text-on-surface-muted">View and manage your previous orders.</p></div><a href="/pages/customer/my-orders.html" class="inline-flex items-center justify-center gap-gutter-sm bg-transparent text-dark-brown border border-outline hover:bg-warm-beige px-gutter-xl py-gutter-sm rounded shrink-0"><span class="font-body text-label-lg">View My Orders</span><span class="material-symbols-outlined icon-light text-title-md" aria-hidden="true">arrow_forward</span></a></article>
+            <div class="pt-gutter-sm flex justify-center sm:justify-start"><button type="button" data-open-logout-modal="true" class="inline-flex items-center justify-center gap-gutter-sm bg-transparent text-on-surface-muted hover:text-dark-brown border border-outline-variant hover:bg-warm-beige px-gutter-lg py-gutter-sm rounded"><span class="material-symbols-outlined icon-light text-title-md" aria-hidden="true">logout</span><span class="font-body text-label-lg">Logout</span></button></div>
+          </div>
+        </section>
+      </main>
+
+      <div id="logout-confirm-modal" class="hidden fixed inset-0 z-[60] items-center justify-center p-gutter-md" role="dialog" aria-modal="true" aria-labelledby="logout-dialog-title">
+        <button id="logout-backdrop" type="button" aria-label="Close dialog" class="fixed inset-0 bg-dark-brown/40"></button>
+        <section class="relative z-10 w-full max-w-md bg-cream border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-lg"><div class="flex flex-col gap-gutter-xs"><h2 id="logout-dialog-title" class="font-headline text-headline-md text-dark-brown">Log Out</h2><p class="font-body text-body-md text-on-surface-muted">Are you sure you want to log out?</p><p id="logout-error" class="hidden font-body text-body-sm text-error" role="alert"></p></div><div class="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-gutter-sm"><button type="button" id="logout-cancel-btn" class="bg-transparent text-dark-brown border border-outline hover:bg-warm-beige px-gutter-lg py-gutter-sm rounded"><span class="font-body text-label-lg">Cancel</span></button><button type="button" id="logout-confirm-btn" class="inline-flex items-center justify-center bg-primary text-on-primary hover:bg-primary-hover disabled:opacity-60 px-gutter-lg py-gutter-sm rounded"><span class="font-body text-label-lg">Logout</span></button></div></section>
+      </div>
+      <div id="customer-footer"></div>
+    </div>
+    <script type="module" src="../../src/js/pages/customer/my-profile.js"></script>
+  </body>
+</html>

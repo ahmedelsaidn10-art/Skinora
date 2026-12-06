@@ -1,0 +1,15 @@
+﻿/* OTP verification page styles */
+.otp-page { min-height: 100vh; display: grid; place-items: center; padding: 2rem; background: #f6f8f4; color: #34453a; font-family: Georgia, serif; }
+.otp-card { width: min(100%, 30rem); padding: 3rem; border: 1px solid #e8ddd0; border-radius: 1.25rem; background: #fffdfa; box-shadow: 0 1.5rem 4rem #503c2714; text-align: center; }
+.otp-brand { color: #718d78; font-size: 1.75rem; font-weight: 700; letter-spacing: .08em; text-decoration: none; }
+.otp-eyebrow { margin: 2rem 0 .5rem; color: #59745f; font-size: .8rem; letter-spacing: .16em; text-transform: uppercase; }
+.otp-card h1 { margin: 0; font-size: clamp(1.5rem, 5vw, 2rem); }
+.otp-copy { color: #65766a; line-height: 1.8; }
+.otp-label { display: block; margin: 1.5rem 0 .5rem; text-align: right; }
+.otp-card input { box-sizing: border-box; width: 100%; padding: .9rem 1rem; border: 1px solid #d9cbbb; border-radius: .6rem; background: #fff; font-size: 1.4rem; letter-spacing: .45em; text-align: center; }
+.otp-card form > button { width: 100%; margin-top: 1rem; padding: .9rem; border: 0; border-radius: .6rem; background: #718d78; color: white; font-size: 1rem; cursor: pointer; }
+.otp-message { min-height: 1.25rem; color: #9d4939; font-size: .875rem; }
+.otp-resend { color: #65766a; }
+.otp-link, .otp-back { border: 0; background: none; color: #718d78; cursor: pointer; text-decoration: underline; }
+.otp-back { display: inline-block; margin-top: .75rem; }
+@media (max-width: 480px) { .otp-page { padding: 1rem; } .otp-card { padding: 2rem 1.25rem; } }

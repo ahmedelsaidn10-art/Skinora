@@ -1,0 +1,91 @@
+﻿<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4efe8" />
+    <meta name="description" content="Sign in to the Skinora admin portal." />
+    <title>Admin Login | Skinora</title>
+    <link rel="stylesheet" href="/src/css/input.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair:ital,opsz,wght@0,5..1200,400..600;1,5..1200,400..500&family=Poppins:wght@400;500;600&family=Source+Code+Pro:wght@400&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
+    <style>
+      .material-symbols-outlined { display:inline-block; width:1em; height:1em; line-height:1!important; box-sizing:content-box; overflow:hidden; white-space:nowrap; direction:ltr; vertical-align:middle; }
+      .icon-light { font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 24; }
+    </style>
+  </head>
+  <body class="min-h-screen bg-[#f4efe8] text-dark-brown font-body antialiased selection:bg-warm-beige selection:text-dark-brown">
+    <main class="min-h-screen grid place-items-center px-gutter-md py-gutter-xl sm:px-gutter-xl">
+      <section aria-label="Administrator sign in" class="w-full max-w-[980px] overflow-hidden rounded-2xl border border-outline-variant bg-[#fffdfa] shadow-[0_24px_80px_rgba(73,56,46,0.12)] grid grid-cols-1 md:grid-cols-[0.9fr_1.1fr]">
+        <div class="relative mx-gutter-md mt-gutter-md h-40 overflow-hidden rounded-xl bg-dark-brown sm:h-48 md:my-gutter-md md:h-[360px] md:self-center">
+          <img src="/images/banners/skinora-auth-visual.jpeg" alt="Skinora skincare products" class="absolute inset-0 h-full w-full object-cover object-center" />
+          <div class="absolute inset-0 bg-gradient-to-br from-dark-brown/75 via-dark-brown/30 to-dark-brown/75"></div>
+          <div class="relative z-10 flex h-full flex-col justify-between p-gutter-lg sm:p-gutter-xl">
+            <a href="/" class="inline-flex w-fit flex-col rounded-sm text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">
+              <span class="font-headline text-headline-md tracking-tight">Skinora</span>
+              <span class="font-body text-label-sm text-white/85">Admin Portal</span>
+            </a>
+            <div class="hidden max-w-sm flex-col gap-gutter-sm md:flex">
+              <p class="font-body text-label-sm uppercase tracking-[0.18em] text-white/75">A softer way to manage</p>
+              <h1 class="font-headline text-headline-lg text-white">Welcome back.</h1>
+              <p class="font-body text-body-md text-white/85">Sign in to manage your Skinora store.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-center px-gutter-lg py-gutter-xl sm:px-gutter-xl md:px-10 lg:px-14">
+          <div class="w-full max-w-md flex flex-col gap-gutter-lg">
+            <header class="flex flex-col gap-gutter-sm">
+              <div class="inline-flex w-fit items-center gap-gutter-xs rounded-full border border-outline-variant bg-[#f6f8f4] px-gutter-md py-gutter-xs text-on-surface-muted">
+                <span class="material-symbols-outlined icon-light text-title-md" aria-hidden="true">admin_panel_settings</span>
+                <span class="font-body text-label-sm">Administrator access</span>
+              </div>
+              <h2 class="font-headline text-headline-md text-dark-brown">Admin Login</h2>
+              <p class="font-body text-body-md text-on-surface-muted">Enter your credentials to continue.</p>
+            </header>
+
+            <div id="login-info-banner" class="hidden items-start gap-gutter-sm rounded-md border border-outline-variant bg-warm-beige px-gutter-md py-gutter-sm" role="alert" aria-live="polite">
+              <span class="material-symbols-outlined icon-light shrink-0 text-title-md text-dark-brown" aria-hidden="true">info</span>
+              <span id="login-feedback-text" class="font-body text-body-sm text-dark-brown"></span>
+            </div>
+
+            <form id="admin-login-form" novalidate class="flex flex-col gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="admin-email" class="font-body text-label-lg text-dark-brown">Email Address</label>
+                <div class="relative flex items-center">
+                  <span class="material-symbols-outlined icon-light absolute left-gutter-md text-title-md text-on-surface-muted" aria-hidden="true">mail</span>
+                  <input id="admin-email" name="email" type="email" autocomplete="email" placeholder="admin@skinora.com" class="w-full rounded-md border border-outline-variant bg-[#faf8f4] py-gutter-sm pl-11 pr-gutter-md font-body text-body-md text-dark-brown placeholder:text-on-surface-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20" />
+                </div>
+                <p id="email-error" class="hidden font-body text-body-sm text-error">Please enter a valid administrator email address.</p>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="admin-password" class="font-body text-label-lg text-dark-brown">Password</label>
+                <div class="relative flex items-center">
+                  <span class="material-symbols-outlined icon-light absolute left-gutter-md text-title-md text-on-surface-muted" aria-hidden="true">lock</span>
+                  <input id="admin-password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" class="w-full rounded-md border border-outline-variant bg-[#faf8f4] py-gutter-sm pl-11 pr-12 font-body text-body-md text-dark-brown placeholder:text-on-surface-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20" />
+                  <button type="button" id="toggle-password-btn" aria-label="Show password" class="absolute right-gutter-sm inline-flex h-8 w-8 items-center justify-center rounded-full text-on-surface-muted hover:bg-warm-beige hover:text-dark-brown focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                    <span id="toggle-password-icon" class="material-symbols-outlined icon-light text-title-md" aria-hidden="true">visibility</span>
+                  </button>
+                </div>
+                <p id="password-error" class="hidden font-body text-body-sm text-error">Please enter your password.</p>
+              </div>
+
+              <label for="remember-me" class="inline-flex cursor-pointer items-center gap-gutter-sm py-gutter-xs">
+                <input id="remember-me" name="remember" type="checkbox" class="h-4 w-4 rounded-sm border-outline text-primary focus:ring-primary" />
+                <span class="font-body text-body-sm text-on-surface-muted">Remember me</span>
+              </label>
+
+              <button type="submit" id="login-submit-btn" class="inline-flex w-full items-center justify-center rounded-md bg-primary px-gutter-xl py-gutter-sm text-on-primary transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+                <span id="login-btn-label" class="font-body text-label-lg">Login to Dashboard</span>
+              </button>
+            </form>
+
+            <p class="border-t border-outline-variant pt-gutter-md font-body text-body-sm text-on-surface-muted">Store management access for authorized administrators.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="../../src/js/pages/admin/login.js"></script>
+  </body>
+</html>

@@ -1,0 +1,23 @@
+﻿# Secrets and local environment files
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Python local files
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Frontend local/build files
+frontend/node_modules/
+frontend/dist/
+frontend/.vercel/
+
+# Deployment metadata and logs
+.vercel/
+*.log

@@ -1,0 +1,45 @@
+﻿<!DOCTYPE html>
+<html lang="en" dir="ltr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Track and manage your Skinora orders."><title>My Orders | Skinora</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:ital,opsz,wght@0,5..1200,400..600;1,5..1200,400..500&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined{display:inline-block;width:1em;height:1em;line-height:1!important;box-sizing:content-box;overflow:hidden;white-space:nowrap;direction:ltr;vertical-align:middle}.icon-light{font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 24}</style>
+  <link rel="stylesheet" href="/src/css/input.css">
+</head>
+<body class="bg-cream text-dark-brown font-body antialiased selection:bg-warm-beige selection:text-dark-brown">
+<div class="min-h-screen flex flex-col bg-cream text-dark-brown overflow-x-clip">
+  <div id="customer-navbar"></div>
+  <main id="top" class="flex-1 pt-20">
+    <section class="w-full bg-warm-beige border-b border-outline-variant py-section-sm"><div class="max-w-7xl mx-auto px-page-margin sm:px-gutter-xl flex flex-col gap-gutter-sm">
+      <nav aria-label="Breadcrumb" class="flex items-center gap-gutter-xs font-body text-body-sm text-on-surface-muted"><a href="/" class="hover:text-dark-brown transition-colors">Home</a><span aria-hidden="true">/</span><span class="text-dark-brown" aria-current="page">My Orders</span></nav>
+      <h1 class="font-headline text-headline-lg-mobile md:text-headline-lg text-dark-brown text-balance">My Orders</h1><p class="font-body text-body-lg text-on-surface-muted max-w-prose text-pretty">Track and manage all your Skinora orders in one place.</p>
+    </div></section>
+    <section class="w-full bg-cream py-section-sm lg:py-section-lg" aria-label="Your orders"><div class="max-w-7xl mx-auto px-page-margin sm:px-gutter-xl flex flex-col gap-gutter-xl">
+      <div id="order-stats" class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+        <article class="bg-white border border-outline-variant rounded-md p-gutter-lg flex items-center gap-gutter-md"><span class="material-symbols-outlined icon-light text-headline-md text-dark-brown" aria-hidden="true">receipt_long</span><div><p class="font-body text-label-sm text-on-surface-muted">Total Orders</p><p id="stat-total-orders" class="font-headline text-headline-md text-dark-brown tabular-nums">0</p></div></article>
+        <article class="bg-white border border-outline-variant rounded-md p-gutter-lg flex items-center gap-gutter-md"><span class="material-symbols-outlined icon-light text-headline-md text-dark-brown" aria-hidden="true">schedule</span><div><p class="font-body text-label-sm text-on-surface-muted">Pending Orders</p><p id="stat-pending-orders" class="font-headline text-headline-md text-dark-brown tabular-nums">0</p></div></article>
+        <article class="bg-white border border-outline-variant rounded-md p-gutter-lg flex items-center gap-gutter-md"><span class="material-symbols-outlined icon-light text-headline-md text-dark-brown" aria-hidden="true">inventory_2</span><div><p class="font-body text-label-sm text-on-surface-muted">Completed Orders</p><p id="stat-completed-orders" class="font-headline text-headline-md text-dark-brown tabular-nums">0</p></div></article>
+      </div>
+      <div id="orders-list" class="flex flex-col gap-gutter-md" aria-live="polite"></div>
+      <div id="empty-orders-view" class="hidden max-w-lg mx-auto py-section-sm text-center flex-col items-center gap-gutter-lg" role="status"><div class="w-20 h-20 rounded-full bg-warm-beige border border-outline-variant flex items-center justify-center"><span class="material-symbols-outlined icon-light text-headline-lg" aria-hidden="true">receipt_long</span></div><div class="flex flex-col gap-gutter-xs"><h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-dark-brown">No Orders Yet</h2><p class="font-body text-body-lg text-on-surface-muted">Your Skinora journey starts with your first order.</p></div><a href="/pages/customer/shop.html" class="inline-flex items-center justify-center bg-primary text-on-primary hover:bg-primary-hover px-gutter-xl py-gutter-md rounded transition-colors"><span class="font-body text-label-lg">Start Shopping</span></a></div>
+      <p id="orders-feedback" class="hidden font-body text-body-sm text-error" role="alert"></p>
+    </div></section>
+    <div id="cancel-order-modal" class="hidden fixed inset-0 z-[60] items-center justify-center bg-dark-brown/45 px-page-margin py-gutter-xl" role="presentation">
+      <section role="dialog" aria-modal="true" aria-labelledby="cancel-modal-title" aria-describedby="cancel-modal-description" class="w-full max-w-md bg-cream border border-outline-variant rounded-lg p-gutter-lg sm:p-gutter-xl shadow-xl">
+        <div class="mx-auto mb-gutter-md w-14 h-14 rounded-full bg-warm-beige border border-outline-variant flex items-center justify-center"><span class="material-symbols-outlined icon-light text-headline-md text-dark-brown" aria-hidden="true">help</span></div>
+        <h2 id="cancel-modal-title" class="font-headline text-headline-md text-dark-brown text-center">Cancel this order?</h2>
+        <p id="cancel-modal-description" class="mt-gutter-sm font-body text-body-md text-on-surface-muted text-center">Are you sure you want to cancel this order? You can keep it if you changed your mind.</p>
+        <p id="cancel-order-number" class="mt-gutter-md font-body text-label-lg text-dark-brown text-center"></p>
+        <div class="mt-gutter-lg flex flex-col-reverse sm:flex-row justify-center gap-gutter-sm">
+          <button type="button" id="cancel-modal-dismiss" class="inline-flex items-center justify-center bg-transparent text-dark-brown border border-outline hover:bg-warm-beige focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary px-gutter-lg py-gutter-sm rounded transition-colors"><span class="font-body text-label-lg">Keep My Order</span></button>
+          <button type="button" id="cancel-modal-confirm" class="inline-flex items-center justify-center bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary px-gutter-lg py-gutter-sm rounded transition-colors"><span class="font-body text-label-lg">Yes, Cancel Order</span></button>
+        </div>
+      </section>
+    </div>
+  </main>
+  <div id="customer-footer"></div>
+</div>
+<script type="module" src="/src/js/pages/customer/my-orders.js"></script>
+</body></html>

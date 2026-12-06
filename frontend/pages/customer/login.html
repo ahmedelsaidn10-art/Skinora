@@ -1,0 +1,43 @@
+﻿<!DOCTYPE html>
+<html lang="en" dir="ltr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sign in to your Skinora account."><title>Sign In | Skinora</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:ital,opsz,wght@0,5..1200,400..600;1,5..1200,400..500&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined{display:inline-block;width:1em;height:1em;line-height:1!important;box-sizing:content-box;overflow:hidden;white-space:nowrap;direction:ltr;vertical-align:middle}.icon-light{font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 24}</style>
+  <link rel="stylesheet" href="/src/css/input.css">
+</head>
+<body class="bg-cream text-dark-brown font-body antialiased selection:bg-warm-beige selection:text-dark-brown">
+<div class="min-h-screen flex flex-col bg-cream text-dark-brown overflow-x-clip">
+  <div id="customer-navbar"></div>
+  <main id="top" class="flex-1 w-full bg-cream py-section-sm lg:py-section-lg pt-28">
+    <div class="max-w-7xl mx-auto px-page-margin sm:px-gutter-xl">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-stretch">
+        <section class="lg:col-span-6 relative overflow-hidden rounded-lg border border-outline-variant bg-warm-beige h-64 sm:h-80 lg:h-auto lg:min-h-[580px]" aria-labelledby="welcome-heading">
+          <img src="/images/banners/skinora-auth-visual.jpeg" alt="Skinora skincare products" class="absolute inset-0 h-full w-full object-cover object-center" />
+          <div class="absolute inset-0 bg-gradient-to-t from-dark-brown/85 via-dark-brown/35 to-transparent"></div>
+          <div class="absolute inset-x-0 bottom-0 p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-xs">
+            <h1 id="welcome-heading" class="font-headline text-headline-lg-mobile md:text-headline-lg text-white text-balance">Welcome Back to Skinora</h1>
+            <p class="font-body text-body-md text-cream max-w-md text-pretty">Rediscover the warmth, comfort, and beauty of our carefully crafted skincare products.</p>
+          </div>
+        </section>
+        <div class="lg:col-span-6 flex items-center justify-center py-gutter-sm">
+          <section aria-labelledby="login-heading" class="w-full max-w-md bg-white border border-outline-variant rounded-lg p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs"><h2 id="login-heading" class="font-headline text-headline-md text-dark-brown text-balance">Sign In to Your Account</h2><p class="font-body text-body-md text-on-surface-muted text-pretty">Enter your details to access your Skinora account.</p></div>
+            <div id="login-feedback" role="status" aria-live="polite" class="hidden bg-cream border border-outline-variant rounded p-gutter-md flex items-start gap-gutter-sm"><span class="material-symbols-outlined icon-light text-title-md text-on-surface-muted shrink-0" aria-hidden="true">info</span><p id="login-feedback-text" class="font-body text-body-sm text-on-surface-muted">Sign in is not available yet.</p></div>
+            <form id="login-form" novalidate class="flex flex-col gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs"><label for="login-email" class="font-body text-label-lg text-dark-brown">Email Address</label><div class="relative flex items-center"><span class="material-symbols-outlined icon-light text-title-md text-on-surface-muted absolute left-gutter-md pointer-events-none" aria-hidden="true">mail</span><input id="login-email" name="email" type="email" inputmode="email" autocomplete="email" required placeholder="Enter your email address" aria-describedby="login-email-error" class="w-full bg-cream text-dark-brown placeholder:text-on-surface-muted border border-outline-variant rounded pl-11 pr-gutter-md py-gutter-md font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors"></div><span id="login-email-error" role="alert" class="hidden font-body text-body-sm text-error">Please enter a valid email address.</span></div>
+              <div class="flex flex-col gap-gutter-xs"><label for="login-password" class="font-body text-label-lg text-dark-brown">Password</label><div class="relative flex items-center"><span class="material-symbols-outlined icon-light text-title-md text-on-surface-muted absolute left-gutter-md pointer-events-none" aria-hidden="true">lock</span><input id="login-password" name="password" type="password" autocomplete="current-password" required placeholder="Enter your password" aria-describedby="login-password-error" class="w-full bg-cream text-dark-brown placeholder:text-on-surface-muted border border-outline-variant rounded pl-11 pr-11 py-gutter-md font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors"><button type="button" id="toggle-password-btn" aria-label="Show password" aria-pressed="false" class="absolute right-gutter-sm w-9 h-9 rounded-full inline-flex items-center justify-center text-on-surface-muted hover:text-dark-brown hover:bg-warm-beige focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors"><span id="toggle-password-icon" class="material-symbols-outlined icon-light text-title-md" aria-hidden="true">visibility</span></button></div><span id="login-password-error" role="alert" class="hidden font-body text-body-sm text-error">Password is required.</span></div>
+              <button type="submit" id="login-submit-btn" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary hover:bg-primary-hover active:bg-dark-brown focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-white px-gutter-xl py-gutter-md rounded transition-colors"><span class="font-body text-label-lg">Sign In</span></button>
+            </form>
+            <div class="border-t border-outline-variant pt-gutter-md text-center"><p class="font-body text-body-md text-on-surface-muted">Don’t have an account? <a href="/pages/customer/register.html" class="font-body text-label-lg text-dark-brown underline underline-offset-4 hover:text-on-surface-muted transition-colors">Create Account</a></p></div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+  <div id="customer-footer"></div>
+</div>
+<script type="module" src="/src/js/pages/customer/login.js"></script>
+</body></html>
