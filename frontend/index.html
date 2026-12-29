@@ -1,9 +1,13 @@
-<!DOCTYPE html><html lang="en" dir="ltr" class="scroll-smooth"><head>
+<!DOCTYPE html><html lang="en" dir="ltr" class="bg-cream"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Skinora | Skincare for Every Skin Type</title>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair:ital,opsz,wght@0,5..1200,400..600;1,5..1200,400..500&amp;family=Poppins:wght@400;500;600&amp;family=Source+Code+Pro:wght@400&amp;display=swap" rel="stylesheet">
+  <meta name="description" content="Skinora curates gentle, trusted skincare essentials for oily, dry and combination skin. Build a calm daily ritual that actually works.">
+  <meta name="theme-color" content="#f2f4ee">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="preload" as="image" href="/images/banners/skinora-hero-v2.webp">
   <style>
     .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
       display: inline-block;
@@ -24,194 +28,321 @@
     }
   </style>
   <link rel="stylesheet" href="/src/css/input.css">
+  <script>
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('js-motion');
+  </script>
 </head>
-<body class="bg-cream text-dark-brown font-body antialiased selection:bg-warm-beige selection:text-dark-brown">
-  <div class="min-h-screen flex flex-col bg-cream text-dark-brown overflow-x-clip" data-stitch-vh="min-h-[1024px]===min-h-screen">
+<body class="bg-cream text-dark-brown font-body antialiased selection:bg-clay selection:text-dark-brown">
+  <div class="min-h-screen flex flex-col bg-cream text-dark-brown overflow-x-clip">
 
-    <!-- 1. Navigation Bar (Permanent Cream Background) -->
     <div id="customer-navbar"></div>
 
-    <main id="top" class="flex-1 pt-20">
+    <main id="top" class="flex-1">
 
-      <!-- 2. Hero Section (Balanced Split Layout) -->
+      <!-- Hero -->
+      <section class="relative w-full h-[100svh] min-h-[640px] overflow-hidden bg-dark-brown" data-hero>
+        <div class="absolute inset-0 overflow-hidden" data-hero-media>
+          <div class="absolute -inset-[4%]" data-hero-drift>
+            <img src="/images/banners/skinora-hero-v2.webp" alt="Frosted glass skincare bottles on sage stone plinths in soft morning light" class="absolute inset-0 h-full w-full object-cover" data-hero-image fetchpriority="high">
+          </div>
+          <div class="absolute inset-0 bg-gradient-to-t from-dark-brown/90 via-dark-brown/30 to-dark-brown/0" aria-hidden="true"></div>
+          <div class="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-cream/70 to-cream/0" aria-hidden="true"></div>
+        </div>
+
+        <div class="relative z-10 h-full max-w-7xl mx-auto px-page-margin sm:px-gutter-xl flex flex-col justify-end pb-gutter-xl lg:pb-16" data-hero-content>
+          <div class="flex flex-col gap-gutter-lg lg:gap-gutter-xl">
+            <p class="inline-flex items-center gap-gutter-sm font-body text-label-sm uppercase text-cream/80" data-reveal>
+              <span class="w-8 h-px bg-clay" aria-hidden="true"></span>
+              Curated skincare &middot; Est. 2026
+            </p>
+
+            <h1 class="font-display text-[16vw] sm:text-[12vw] lg:text-[9rem] xl:text-[10.5rem] leading-[0.86] tracking-[-0.035em] text-cream" data-split data-hero-title>
+              <span class="line-mask"><span>Care for</span></span>
+              <span class="line-mask"><span>your skin, <em class="text-clay">gently.</em></span></span>
+            </h1>
+
+            <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-gutter-lg">
+              <div class="flex flex-col sm:flex-row sm:items-center gap-gutter-lg sm:gap-gutter-xl">
+                <p class="font-body text-body-lg text-cream/85 max-w-sm text-pretty leading-relaxed" data-reveal>
+                  Trusted essentials for oily, dry and combination skin &mdash; chosen to make your daily routine feel calm, simple and effective.
+                </p>
+                <div class="flex items-center shrink-0" data-reveal>
+                  <a href="#selected-products" data-magnetic class="group inline-flex items-center gap-gutter-sm bg-cream text-dark-brown pl-gutter-lg pr-gutter-sm py-gutter-sm rounded-full transition-colors duration-state-change ease-state-change hover:bg-clay focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cream focus-visible:ring-offset-2 focus-visible:ring-offset-dark-brown">
+                    <span class="font-body text-label-lg">Shop the edit</span>
+                    <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-dark-brown text-cream transition-transform duration-state-change ease-state-change group-hover:rotate-[-45deg]">
+                      <span class="material-symbols-outlined icon-light text-title-md" aria-hidden="true">arrow_forward</span>
+                    </span>
+                  </a>
+                </div>
+              </div>
+
+              <a href="#about-skinora" class="group hidden lg:flex relative w-32 h-32 shrink-0 items-center justify-center rounded-full text-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cream" data-hero-badge>
+                <span class="sr-only">Scroll to discover our story</span>
+                <svg viewBox="0 0 100 100" class="absolute inset-0 w-full h-full animate-spin-slow" aria-hidden="true">
+                  <defs><path id="hero-badge-circle" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"></path></defs>
+                  <text class="fill-current font-body uppercase" style="font-size: 9.5px; letter-spacing: 3.2px;">
+                    <textPath href="#hero-badge-circle">Scroll &middot; Discover &middot; Glow &middot;</textPath>
+                  </text>
+                </svg>
+                <span class="inline-flex items-center justify-center w-12 h-12 rounded-full border border-cream/40 transition-colors duration-state-change ease-state-change group-hover:bg-cream group-hover:text-dark-brown">
+                  <span class="material-symbols-outlined icon-light text-title-md animate-nudge" aria-hidden="true">arrow_downward</span>
+                </span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="absolute bottom-0 inset-x-0 z-10 h-px bg-cream/15" aria-hidden="true">
+          <div class="h-full w-full origin-left bg-clay" data-hero-progress></div>
+        </div>
+      </section>
+
+      <!-- Marquee -->
+      <section aria-label="What Skinora stands for" class="w-full bg-dark-brown text-cream py-gutter-lg overflow-hidden">
+        <div class="flex w-max animate-marquee" aria-hidden="true">
+          <div class="flex items-center gap-gutter-xl pr-gutter-xl font-headline text-headline-md md:text-headline-lg whitespace-nowrap">
+            <span>Gentle formulas</span><span class="text-clay">&#10045;</span>
+            <span class="italic">Every skin type</span><span class="text-clay">&#10045;</span>
+            <span>Trusted brands</span><span class="text-clay">&#10045;</span>
+            <span class="italic">Simple rituals</span><span class="text-clay">&#10045;</span>
+            <span>Delivered with care</span><span class="text-clay">&#10045;</span>
+          </div>
+          <div class="flex items-center gap-gutter-xl pr-gutter-xl font-headline text-headline-md md:text-headline-lg whitespace-nowrap">
+            <span>Gentle formulas</span><span class="text-clay">&#10045;</span>
+            <span class="italic">Every skin type</span><span class="text-clay">&#10045;</span>
+            <span>Trusted brands</span><span class="text-clay">&#10045;</span>
+            <span class="italic">Simple rituals</span><span class="text-clay">&#10045;</span>
+            <span>Delivered with care</span><span class="text-clay">&#10045;</span>
+          </div>
+        </div>
+        <p class="sr-only">Gentle formulas, every skin type, trusted brands, simple rituals, delivered with care.</p>
+      </section>
+
+      <!-- Shop by skin type -->
       <section class="w-full bg-cream py-section-sm lg:py-section-lg">
-        <div class="max-w-7xl mx-auto px-page-margin sm:px-gutter-xl">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl lg:gap-12 items-center">
-
-            <!-- Left: Editorial Copy & CTA -->
-            <div class="lg:col-span-5 flex flex-col items-start gap-gutter-lg order-2 lg:order-1">
-              <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-headline text-display-lg-mobile lg:text-display-lg text-dark-brown text-balance">Care For Your Skin, Gently</h1>
-
-              <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-muted max-w-prose text-pretty">Discover thoughtful skincare essentials designed to nourish your daily routine and help your skin feel its best.</p>
-
-              <div class="pt-gutter-xs">
-                <!-- COMPONENT: button-primary -->
-                <a href="#selected-products" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-cream px-gutter-xl py-gutter-md rounded transition-colors duration-state-change ease-state-change">
-                  <span class="font-body text-label-lg" data-design-text-token="label-lg">Shop Now</span>
-                </a>
-              </div>
-            </div>
-
-            <!-- Skinora skincare illustration -->
-            <div class="lg:col-span-7 order-1 lg:order-2">
-              <div class="relative overflow-hidden rounded-lg bg-warm-beige border border-outline-variant aspect-[4/3]">
-                <img src="/images/banners/skinora-home-hero.jpeg" alt="Skinora skincare products arranged for a daily routine" class="absolute inset-0 h-full w-full object-cover object-[60%_center]" />
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </section>
-
-      <!-- 3. Shop by Category ("Explore Our Collection") -->
-      <section class="w-full bg-warm-beige py-section-sm lg:py-section-lg">
-        <div class="max-w-7xl mx-auto px-page-margin sm:px-gutter-xl flex flex-col gap-gutter-xl">
+        <div class="max-w-7xl mx-auto px-page-margin sm:px-gutter-xl flex flex-col gap-gutter-xl lg:gap-16">
           <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
-            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-dark-brown text-balance" data-design-text-token="headline-lg">Explore Our Collection</h2>
-            <p class="font-body text-body-md text-on-surface-muted max-w-md text-pretty" data-design-text-token="body-md">Explore gentle essentials for a considered, feel-good skincare routine.</p>
+            <div class="flex flex-col gap-gutter-md">
+              <p class="font-body text-label-sm uppercase text-primary" data-reveal>Shop by skin type</p>
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-dark-brown" data-split>
+                <span class="line-mask"><span>Start with what</span></span>
+                <span class="line-mask"><span>your skin <em class="text-primary">needs.</em></span></span>
+              </h2>
+            </div>
+            <p class="font-body text-body-md text-on-surface-muted max-w-sm text-pretty" data-reveal>Every routine begins with understanding your skin. Pick your type and we&apos;ll show you what works.</p>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
-            <!-- Category 1: Daily cleansing -->
-            <a href="/pages/customer/shop.html?skin_type=Oily" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full bg-white border border-outline-variant rounded-md overflow-hidden flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-              <div class="aspect-[4/5] bg-warm-beige overflow-hidden">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+            <a href="/pages/customer/shop.html?skin_type=Oily" data-reveal class="group flex flex-col gap-gutter-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg">
+              <div class="relative aspect-[4/5] overflow-hidden rounded-lg bg-warm-beige" data-clip>
                 <img src="/images/categories/oily-skin.jpeg" alt="Skincare products for oily skin" loading="lazy" class="h-full w-full object-cover transition-transform duration-card-hover ease-card-hover group-hover:scale-105">
+                <span class="absolute top-gutter-md left-gutter-md rounded-full bg-cream/85 backdrop-blur px-gutter-md py-gutter-xs font-body text-label-sm uppercase text-dark-brown">Balance</span>
               </div>
-              <header class="p-gutter-lg flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-start justify-between gap-gutter-md">
                 <div class="flex flex-col gap-gutter-xs">
-                  <h3 class="font-headline text-headline-sm text-dark-brown" data-design-text-token="headline-sm">Oily Skin</h3>
-                  <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Lightweight care for a fresh, balanced feel.</p>
+                  <h3 class="font-headline text-headline-md text-dark-brown">Oily Skin</h3>
+                  <p class="font-body text-body-sm text-on-surface-muted">Lightweight care for a fresh, balanced feel.</p>
                 </div>
-                <span class="material-symbols-outlined icon-light text-headline-sm text-dark-brown transition-transform duration-state-change ease-state-change group-hover:translate-x-1" aria-hidden="true">arrow_forward</span>
-              </header>
+                <span class="inline-flex items-center justify-center w-11 h-11 shrink-0 rounded-full border border-outline text-dark-brown transition-all duration-state-change ease-state-change group-hover:bg-dark-brown group-hover:text-cream group-hover:border-dark-brown group-hover:-rotate-45">
+                  <span class="material-symbols-outlined icon-light text-title-md" aria-hidden="true">arrow_forward</span>
+                </span>
+              </div>
             </a>
 
-            <!-- Category 2: Targeted skincare -->
-            <a href="/pages/customer/shop.html?skin_type=Dry" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full bg-white border border-outline-variant rounded-md overflow-hidden flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-              <div class="aspect-[4/5] bg-warm-beige overflow-hidden">
+            <a href="/pages/customer/shop.html?skin_type=Dry" data-reveal class="group flex flex-col gap-gutter-md md:mt-16 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg">
+              <div class="relative aspect-[4/5] overflow-hidden rounded-lg bg-warm-beige" data-clip>
                 <img src="/images/categories/dry-skin.jpeg" alt="Skincare products for dry skin" loading="lazy" class="h-full w-full object-cover transition-transform duration-card-hover ease-card-hover group-hover:scale-105">
+                <span class="absolute top-gutter-md left-gutter-md rounded-full bg-cream/85 backdrop-blur px-gutter-md py-gutter-xs font-body text-label-sm uppercase text-dark-brown">Nourish</span>
               </div>
-              <header class="p-gutter-lg flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-start justify-between gap-gutter-md">
                 <div class="flex flex-col gap-gutter-xs">
-                  <h3 class="font-headline text-headline-sm text-dark-brown" data-design-text-token="headline-sm">Dry Skin</h3>
-                  <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Gentle moisture for soft, comfortable-feeling skin.</p>
+                  <h3 class="font-headline text-headline-md text-dark-brown">Dry Skin</h3>
+                  <p class="font-body text-body-sm text-on-surface-muted">Gentle moisture for soft, comfortable skin.</p>
                 </div>
-                <span class="material-symbols-outlined icon-light text-headline-sm text-dark-brown transition-transform duration-state-change ease-state-change group-hover:translate-x-1" aria-hidden="true">arrow_forward</span>
-              </header>
+                <span class="inline-flex items-center justify-center w-11 h-11 shrink-0 rounded-full border border-outline text-dark-brown transition-all duration-state-change ease-state-change group-hover:bg-dark-brown group-hover:text-cream group-hover:border-dark-brown group-hover:-rotate-45">
+                  <span class="material-symbols-outlined icon-light text-title-md" aria-hidden="true">arrow_forward</span>
+                </span>
+              </div>
             </a>
 
-            <!-- Category 3: Daily hydration -->
-            <a href="/pages/customer/shop.html?skin_type=Combination" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full bg-white border border-outline-variant rounded-md overflow-hidden flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-              <div class="aspect-[4/5] bg-warm-beige overflow-hidden">
+            <a href="/pages/customer/shop.html?skin_type=Combination" data-reveal class="group flex flex-col gap-gutter-md md:mt-32 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg">
+              <div class="relative aspect-[4/5] overflow-hidden rounded-lg bg-warm-beige" data-clip>
                 <img src="/images/categories/combination-skin.jpeg" alt="Skincare products for combination skin" loading="lazy" class="h-full w-full object-cover transition-transform duration-card-hover ease-card-hover group-hover:scale-105">
+                <span class="absolute top-gutter-md left-gutter-md rounded-full bg-cream/85 backdrop-blur px-gutter-md py-gutter-xs font-body text-label-sm uppercase text-dark-brown">Harmonise</span>
               </div>
-              <header class="p-gutter-lg flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-start justify-between gap-gutter-md">
                 <div class="flex flex-col gap-gutter-xs">
-                  <h3 class="font-headline text-headline-sm text-dark-brown" data-design-text-token="headline-sm">Combination Skin</h3>
-                  <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Balanced care for skin with both dry and oily areas.</p>
+                  <h3 class="font-headline text-headline-md text-dark-brown">Combination Skin</h3>
+                  <p class="font-body text-body-sm text-on-surface-muted">Balanced care for both dry and oily areas.</p>
                 </div>
-                <span class="material-symbols-outlined icon-light text-headline-sm text-dark-brown transition-transform duration-state-change ease-state-change group-hover:translate-x-1" aria-hidden="true">arrow_forward</span>
-              </header>
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <!-- 4. Selected Products (3 columns on desktop, 1 on mobile) -->
-      <section id="selected-products" class="w-full bg-cream py-section-sm lg:py-section-lg">
-        <div class="max-w-7xl mx-auto px-page-margin sm:px-gutter-xl flex flex-col gap-gutter-xl">
-          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
-            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-dark-brown text-balance" data-design-text-token="headline-lg">Selected Products</h2>
-            <p class="font-body text-body-md text-on-surface-muted max-w-md text-pretty" data-design-text-token="body-md">Skincare essentials selected for your everyday routine.</p>
-          </div>
-
-          <div id="home-products-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-stretch" aria-live="polite"></div>
-
-          <div class="flex justify-center pt-gutter-sm">
-            <!-- COMPONENT: button-secondary -->
-            <a href="/pages/customer/shop.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center bg-transparent text-dark-brown border border-outline hover:bg-warm-beige focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-cream px-gutter-xl py-gutter-md rounded transition-colors duration-state-change ease-state-change">
-              <span class="font-body text-label-lg" data-design-text-token="label-lg">View All Products</span>
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <!-- 5. About Skinora -->
-      <section id="about-skinora" class="w-full bg-warm-beige py-section-sm lg:py-section-lg">
-        <div class="max-w-7xl mx-auto px-page-margin sm:px-gutter-xl">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl lg:gap-12 items-center">
-
-            <!-- Skinora botanical illustration -->
-            <div class="lg:col-span-6">
-              <div class="overflow-hidden rounded-lg bg-cream border border-outline-variant aspect-[4/3]">
-                <img src="/images/banners/skinora-about.jpeg" alt="Skincare ingredients and products arranged in a Skinora studio" loading="lazy" class="h-full w-full object-cover object-center" />
+                <span class="inline-flex items-center justify-center w-11 h-11 shrink-0 rounded-full border border-outline text-dark-brown transition-all duration-state-change ease-state-change group-hover:bg-dark-brown group-hover:text-cream group-hover:border-dark-brown group-hover:-rotate-45">
+                  <span class="material-symbols-outlined icon-light text-title-md" aria-hidden="true">arrow_forward</span>
+                </span>
               </div>
-            </div>
+            </a>
+          </div>
+        </div>
+      </section>
 
-            <!-- Right: Brand Story -->
-            <div class="lg:col-span-6 flex flex-col items-start gap-gutter-lg">
-              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-dark-brown text-balance" data-design-text-token="headline-lg">A Gentler Approach to Daily Care</h2>
-              <p class="font-body text-body-lg text-on-surface-muted max-w-prose text-pretty" data-design-text-token="body-lg">
-                Skinora brings together thoughtful skincare essentials to make everyday care feel simple, considered, and easy to return to. Explore a growing collection created to fit naturally into your routine.
+      <!-- Brand statement -->
+      <section id="about-skinora" class="w-full bg-warm-beige py-section-sm lg:py-section-lg">
+        <div class="max-w-6xl mx-auto px-page-margin sm:px-gutter-xl flex flex-col gap-gutter-xl lg:gap-16">
+          <p class="font-body text-label-sm uppercase text-primary" data-reveal>Our story</p>
+          <p class="font-headline text-[34px] leading-[1.15] md:text-[52px] lg:text-[64px] lg:leading-[1.08] tracking-[-0.015em] text-dark-brown text-balance" data-word-fill>
+            Skinora began with a simple belief: good skin doesn&apos;t need fifteen steps. It needs the right few, chosen honestly for the skin you actually have.
+          </p>
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl items-end">
+            <div class="md:col-span-7 relative aspect-[4/3] overflow-hidden rounded-lg bg-cream" data-clip>
+              <img src="/images/banners/skinora-ritual-v2.webp" alt="Hands holding a dab of cream above a sage ceramic dish" loading="lazy" class="absolute inset-x-0 -top-[10%] h-[120%] w-full object-cover" data-parallax>
+            </div>
+            <div class="md:col-span-5 flex flex-col items-start gap-gutter-lg">
+              <p class="font-body text-body-lg text-on-surface-muted text-pretty" data-reveal>
+                We bring together dermatologist-loved formulas from brands you already trust, organised by skin type so choosing feels effortless &mdash; not overwhelming.
               </p>
-              <div>
-                <!-- COMPONENT: button-secondary -->
-                <a href="#why-skinora" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center bg-transparent text-dark-brown border border-outline hover:bg-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-warm-beige px-gutter-xl py-gutter-md rounded transition-colors duration-state-change ease-state-change">
-                  <span class="font-body text-label-lg" data-design-text-token="label-lg">Discover Our Story</span>
+              <a href="/pages/customer/shop.html" data-reveal data-magnetic class="btn-fill group inline-flex items-center gap-gutter-sm border border-dark-brown text-dark-brown hover:text-cream px-gutter-lg py-gutter-md rounded-full transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="font-body text-label-lg">Explore the collection</span>
+                <span class="material-symbols-outlined icon-light text-title-md" aria-hidden="true">arrow_outward</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Selected products -->
+      <section id="selected-products" class="w-full bg-cream py-section-sm lg:py-section-lg">
+        <div class="max-w-7xl mx-auto px-page-margin sm:px-gutter-xl flex flex-col gap-gutter-xl lg:gap-16">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-md">
+              <p class="font-body text-label-sm uppercase text-primary" data-reveal>The edit</p>
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-dark-brown" data-split>
+                <span class="line-mask"><span>Selected <em class="text-primary">essentials</em></span></span>
+              </h2>
+            </div>
+            <a href="/pages/customer/shop.html" data-reveal class="group inline-flex items-center gap-gutter-sm font-body text-label-lg text-dark-brown self-start md:self-auto">
+              <span class="border-b border-dark-brown/30 group-hover:border-dark-brown pb-0.5 transition-colors duration-state-change">View all products</span>
+              <span class="material-symbols-outlined icon-light text-title-md transition-transform duration-state-change ease-state-change group-hover:translate-x-1" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+
+          <div id="home-products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- Ritual (sequence) -->
+      <section class="w-full bg-dark-brown text-cream overflow-hidden" data-ritual>
+        <div class="flex flex-col lg:flex-row lg:h-screen lg:items-center lg:w-max" data-ritual-track>
+          <div class="flex flex-col justify-center gap-gutter-lg px-page-margin sm:px-gutter-xl pt-section-sm pb-gutter-xl lg:py-0 lg:w-[42vw] lg:pl-[max(2rem,calc((100vw-80rem)/2+2rem))] lg:pr-16 shrink-0">
+            <p class="font-body text-label-sm uppercase text-clay">The daily ritual</p>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-cream text-balance">Three steps. <em class="text-clay">Morning and night.</em></h2>
+            <p class="font-body text-body-lg text-cream/70 max-w-md text-pretty">A routine you&apos;ll actually keep. Find each step for your skin type in the shop.</p>
+          </div>
+
+          <div class="flex flex-col lg:flex-row gap-gutter-lg px-page-margin sm:px-gutter-xl pb-section-sm lg:p-0 lg:pr-[10vw]">
+            <article class="ritual-card flex flex-col justify-between gap-section-sm rounded-lg border border-cream/15 bg-cream/5 p-gutter-xl lg:w-[30rem] lg:h-[34rem] shrink-0">
+              <div class="flex items-center justify-between">
+                <span class="font-body text-label-sm uppercase text-clay">Step 1</span>
+                <span class="material-symbols-outlined icon-light text-headline-md text-cream/70" aria-hidden="true">water_drop</span>
+              </div>
+              <div class="flex flex-col gap-gutter-md">
+                <h3 class="font-headline text-[56px] leading-none lg:text-[88px] text-cream">Cleanse</h3>
+                <p class="font-body text-body-md text-cream/70 max-w-xs">Lift away oil, sunscreen and the day without stripping your skin&apos;s barrier.</p>
+              </div>
+            </article>
+
+            <article class="ritual-card relative overflow-hidden flex flex-col justify-between gap-section-sm rounded-lg p-gutter-xl lg:w-[30rem] lg:h-[34rem] shrink-0 bg-primary">
+              <img src="/images/banners/skinora-texture-v2.webp" alt="" aria-hidden="true" loading="lazy" class="absolute inset-0 h-full w-full object-cover opacity-40 mix-blend-luminosity">
+              <div class="relative flex items-center justify-between">
+                <span class="font-body text-label-sm uppercase text-cream">Step 2</span>
+                <span class="material-symbols-outlined icon-light text-headline-md text-cream" aria-hidden="true">science</span>
+              </div>
+              <div class="relative flex flex-col gap-gutter-md">
+                <h3 class="font-headline text-[56px] leading-none lg:text-[88px] text-cream">Treat</h3>
+                <p class="font-body text-body-md text-cream/85 max-w-xs">Targeted serums with niacinamide, BHA or lactic acid where your skin needs them most.</p>
+              </div>
+            </article>
+
+            <article class="ritual-card flex flex-col justify-between gap-section-sm rounded-lg bg-cream text-dark-brown p-gutter-xl lg:w-[30rem] lg:h-[34rem] shrink-0">
+              <div class="flex items-center justify-between">
+                <span class="font-body text-label-sm uppercase text-primary">Step 3</span>
+                <span class="material-symbols-outlined icon-light text-headline-md text-primary" aria-hidden="true">wb_sunny</span>
+              </div>
+              <div class="flex flex-col gap-gutter-md">
+                <h3 class="font-headline text-[56px] leading-none lg:text-[88px] text-dark-brown">Protect</h3>
+                <p class="font-body text-body-md text-on-surface-muted max-w-xs">Moisturise and finish with SPF 50 every morning &mdash; the step that matters most.</p>
+                <a href="/pages/customer/shop.html" class="group inline-flex items-center gap-gutter-sm font-body text-label-lg text-dark-brown pt-gutter-sm">
+                  <span class="border-b border-dark-brown/30 group-hover:border-dark-brown pb-0.5 transition-colors duration-state-change">Build your routine</span>
+                  <span class="material-symbols-outlined icon-light text-title-md transition-transform duration-state-change group-hover:translate-x-1" aria-hidden="true">arrow_forward</span>
                 </a>
               </div>
-            </div>
-
+            </article>
           </div>
         </div>
       </section>
 
-      <!-- 6. Why Choose Skinora (4 Compact Feature Cards) -->
+      <!-- Why Skinora -->
       <section id="why-skinora" class="w-full bg-cream py-section-sm lg:py-section-lg">
+        <div class="max-w-7xl mx-auto px-page-margin sm:px-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+          <div class="lg:col-span-4 flex flex-col gap-gutter-md">
+            <p class="font-body text-label-sm uppercase text-primary" data-reveal>Why Skinora</p>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-dark-brown" data-split>
+              <span class="line-mask"><span>Thoughtful</span></span>
+              <span class="line-mask"><span>by <em class="text-primary">design.</em></span></span>
+            </h2>
+          </div>
+          <ul class="lg:col-span-7 lg:col-start-6 flex flex-col border-t border-outline-variant">
+            <li class="group flex items-start gap-gutter-lg border-b border-outline-variant py-gutter-lg" data-reveal>
+              <span class="material-symbols-outlined icon-light text-headline-sm text-primary mt-1 transition-transform duration-state-change ease-state-change group-hover:rotate-12" aria-hidden="true">verified</span>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-headline text-headline-sm text-dark-brown">Authentic products</h3>
+                <p class="font-body text-body-md text-on-surface-muted text-pretty">Original formulas from trusted dermatological brands &mdash; nothing else.</p>
+              </div>
+            </li>
+            <li class="group flex items-start gap-gutter-lg border-b border-outline-variant py-gutter-lg" data-reveal>
+              <span class="material-symbols-outlined icon-light text-headline-sm text-primary mt-1 transition-transform duration-state-change ease-state-change group-hover:rotate-12" aria-hidden="true">spa</span>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-headline text-headline-sm text-dark-brown">Curated by skin type</h3>
+                <p class="font-body text-body-md text-on-surface-muted text-pretty">Every product is grouped for oily, dry or combination skin, so choosing is easy.</p>
+              </div>
+            </li>
+            <li class="group flex items-start gap-gutter-lg border-b border-outline-variant py-gutter-lg" data-reveal>
+              <span class="material-symbols-outlined icon-light text-headline-sm text-primary mt-1 transition-transform duration-state-change ease-state-change group-hover:rotate-12" aria-hidden="true">inventory_2</span>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-headline text-headline-sm text-dark-brown">Packed with care</h3>
+                <p class="font-body text-body-md text-on-surface-muted text-pretty">Thoughtfully packaged and ready to gift &mdash; or to keep for yourself.</p>
+              </div>
+            </li>
+            <li class="group flex items-start gap-gutter-lg border-b border-outline-variant py-gutter-lg" data-reveal>
+              <span class="material-symbols-outlined icon-light text-headline-sm text-primary mt-1 transition-transform duration-state-change ease-state-change group-hover:rotate-12" aria-hidden="true">local_shipping</span>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-headline text-headline-sm text-dark-brown">Delivered to your door</h3>
+                <p class="font-body text-body-md text-on-surface-muted text-pretty">Simple checkout and order tracking from your account.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Closing CTA -->
+      <section class="w-full bg-cream pb-section-sm lg:pb-section-lg">
         <div class="max-w-7xl mx-auto px-page-margin sm:px-gutter-xl">
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
-
-            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="h-full bg-white border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
-              <span class="material-symbols-outlined icon-light text-headline-md text-dark-brown" aria-hidden="true">spa</span>
-              <div class="flex flex-col gap-gutter-xs">
-                <h3 class="font-headline text-headline-sm text-dark-brown" data-design-text-token="headline-sm">Premium Quality</h3>
-                <p class="font-body text-body-md text-on-surface-muted text-pretty" data-design-text-token="body-md">Thoughtful formulas chosen with everyday skin comfort in mind.</p>
-              </div>
-            </article>
-
-            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="h-full bg-white border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
-              <span class="material-symbols-outlined icon-light text-headline-md text-dark-brown" aria-hidden="true">handyman</span>
-              <div class="flex flex-col gap-gutter-xs">
-                <h3 class="font-headline text-headline-sm text-dark-brown" data-design-text-token="headline-sm">Carefully Crafted</h3>
-                <p class="font-body text-body-md text-on-surface-muted text-pretty" data-design-text-token="body-md">Easy-to-follow essentials for a simple, consistent routine.</p>
-              </div>
-            </article>
-
-            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="h-full bg-white border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
-              <span class="material-symbols-outlined icon-light text-headline-md text-dark-brown" aria-hidden="true">inventory_2</span>
-              <div class="flex flex-col gap-gutter-xs">
-                <h3 class="font-headline text-headline-sm text-dark-brown" data-design-text-token="headline-sm">Elegant Packaging</h3>
-                <p class="font-body text-body-md text-on-surface-muted text-pretty" data-design-text-token="body-md">Clear product details to help you choose what suits your routine.</p>
-              </div>
-            </article>
-
-            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="h-full bg-white border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
-              <span class="material-symbols-outlined icon-light text-headline-md text-dark-brown" aria-hidden="true">featured_seasonal_and_gifts</span>
-              <div class="flex flex-col gap-gutter-xs">
-                <h3 class="font-headline text-headline-sm text-dark-brown" data-design-text-token="headline-sm">Perfect for Gifting</h3>
-                <p class="font-body text-body-md text-on-surface-muted text-pretty" data-design-text-token="body-md">A growing collection for cleansing, targeted care, and daily hydration.</p>
-              </div>
-            </article>
-
+          <div class="relative overflow-hidden rounded-lg bg-primary min-h-[28rem] lg:min-h-[34rem] flex items-end" data-clip>
+            <img src="/images/banners/skinora-hero-v2.webp" alt="" aria-hidden="true" loading="lazy" class="absolute inset-x-0 -top-[15%] h-[130%] w-full object-cover" data-parallax>
+            <div class="absolute inset-0 bg-gradient-to-t from-dark-brown/85 via-dark-brown/30 to-transparent" aria-hidden="true"></div>
+            <div class="relative flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg w-full p-gutter-xl lg:p-16">
+              <h2 class="font-headline text-headline-lg-mobile md:text-[72px] md:leading-none text-cream max-w-2xl text-balance">Find the routine your skin has been <em class="text-clay">waiting for.</em></h2>
+              <a href="/pages/customer/shop.html" data-magnetic class="btn-fill inline-flex items-center justify-center gap-gutter-sm bg-cream text-dark-brown hover:text-cream px-gutter-xl py-gutter-md rounded-full shrink-0 self-start md:self-auto transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cream">
+                <span class="font-body text-label-lg">Shop now</span>
+                <span class="material-symbols-outlined icon-light text-title-md" aria-hidden="true">arrow_outward</span>
+              </a>
+            </div>
           </div>
         </div>
       </section>
-</main>
+    </main>
 
-    <!-- 8. Footer -->
     <div id="customer-footer"></div>
 
   </div>
 
-    <script type="module" src="/src/js/main.js"></script>
+  <script type="module" src="/src/js/main.js"></script>
 </body></html>
