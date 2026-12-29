@@ -29,6 +29,15 @@ export default defineConfig({
   root: projectRoot,
   publicDir: 'public',
   plugins: [tailwindcss()],
+  server: {
+    proxy: {
+      '/api': {
+        target: process.env.SKINORA_API_ORIGIN || 'https://skinora-flame.vercel.app',
+        changeOrigin: true,
+        headers: { origin: 'https://skinora-2zjt.vercel.app' },
+      },
+    },
+  },
   build: {
     rollupOptions: {
       input: htmlPages.map((page) => resolve(projectRoot, page)),

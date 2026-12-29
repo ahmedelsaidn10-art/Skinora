@@ -7,7 +7,7 @@ function key(value = '') {
 function makeButton(label, text, icon) {
   const button = document.createElement('button');
   button.type = 'button';
-  button.className = 'add-to-cart-btn w-full inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary px-gutter-lg py-gutter-md rounded transition-colors duration-state-change ease-state-change';
+  button.className = 'add-to-cart-btn w-full inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary px-gutter-lg py-gutter-md rounded-full transition-colors duration-state-change ease-state-change';
   button.setAttribute('aria-label', label);
   const symbol = document.createElement('span');
   symbol.className = 'material-symbols-outlined icon-light text-title-md';
@@ -23,7 +23,7 @@ function makeButton(label, text, icon) {
 
 export function createProductCard(product, { home = false } = {}) {
   const card = document.createElement('article');
-  card.className = 'product-card group h-full bg-white border border-outline-variant rounded-md overflow-hidden flex flex-col';
+  card.className = 'product-card group h-full bg-surface-bright border border-outline-variant rounded-lg overflow-hidden flex flex-col transition-shadow duration-card-hover ease-card-hover hover:shadow-2xl hover:shadow-dark-brown/10';
   Object.assign(card.dataset, {
     slug: product.slug,
     name: product.name,
@@ -56,7 +56,7 @@ export function createProductCard(product, { home = false } = {}) {
 
   const wishlistButton = document.createElement('button');
   wishlistButton.type = 'button';
-  wishlistButton.className = 'wishlist-toggle absolute top-gutter-md right-gutter-md w-10 h-10 rounded-full bg-white text-dark-brown border border-outline-variant flex items-center justify-center hover:bg-warm-beige focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change';
+  wishlistButton.className = 'wishlist-toggle absolute top-gutter-md right-gutter-md w-10 h-10 rounded-full bg-cream/90 backdrop-blur text-dark-brown border border-outline-variant flex items-center justify-center hover:bg-warm-beige focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change';
   wishlistButton.setAttribute('aria-label', `Add ${product.name} to wishlist`);
   wishlistButton.setAttribute('aria-pressed', 'false');
   const heart = document.createElement('span');
