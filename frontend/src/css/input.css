@@ -107,6 +107,17 @@
     from { transform: translate3d(0, 0, 0); }
     to { transform: translate3d(-50%, 0, 0); }
   }
+
+  --animate-spin-slow: spin-slow 18s linear infinite;
+  @keyframes spin-slow {
+    to { transform: rotate(360deg); }
+  }
+
+  --animate-nudge: nudge 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  @keyframes nudge {
+    0%, 100% { transform: translateY(-3px); opacity: 1; }
+    50% { transform: translateY(4px); opacity: 0.6; }
+  }
 }
 
 html.lenis, html.lenis body { height: auto; }
@@ -164,5 +175,5 @@ html.lenis, html.lenis body { height: auto; }
 @media (prefers-reduced-motion: reduce) {
   .js-motion [data-reveal] { opacity: 1; }
   .js-motion [data-split] .line-mask > span { transform: none; }
-  .animate-marquee { animation: none; }
+  .animate-marquee, .animate-spin-slow, .animate-nudge { animation: none; }
 }

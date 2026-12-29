@@ -40,48 +40,60 @@
     <main id="top" class="flex-1">
 
       <!-- Hero -->
-      <section class="relative w-full pt-28 lg:pt-32 pb-section-sm lg:pb-24">
-        <div class="max-w-7xl mx-auto px-page-margin sm:px-gutter-xl">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl lg:gap-gutter-xl items-end">
+      <section class="relative w-full h-[100svh] min-h-[640px] overflow-hidden bg-dark-brown" data-hero>
+        <div class="absolute inset-0 overflow-hidden" data-hero-media>
+          <div class="absolute -inset-[4%]" data-hero-drift>
+            <img src="/images/banners/skinora-hero-v2.webp" alt="Frosted glass skincare bottles on sage stone plinths in soft morning light" class="absolute inset-0 h-full w-full object-cover" data-hero-image fetchpriority="high">
+          </div>
+          <div class="absolute inset-0 bg-gradient-to-t from-dark-brown/90 via-dark-brown/30 to-dark-brown/0" aria-hidden="true"></div>
+          <div class="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-cream/70 to-cream/0" aria-hidden="true"></div>
+        </div>
 
-            <div class="lg:col-span-7 flex flex-col gap-gutter-xl">
-              <p class="inline-flex items-center gap-gutter-sm font-body text-label-sm uppercase text-on-surface-muted" data-reveal>
-                <span class="w-8 h-px bg-dark-brown/40" aria-hidden="true"></span>
-                Curated skincare &middot; Est. 2026
-              </p>
+        <div class="relative z-10 h-full max-w-7xl mx-auto px-page-margin sm:px-gutter-xl flex flex-col justify-end pb-gutter-xl lg:pb-16" data-hero-content>
+          <div class="flex flex-col gap-gutter-lg lg:gap-gutter-xl">
+            <p class="inline-flex items-center gap-gutter-sm font-body text-label-sm uppercase text-cream/80" data-reveal>
+              <span class="w-8 h-px bg-clay" aria-hidden="true"></span>
+              Curated skincare &middot; Est. 2026
+            </p>
 
-              <h1 class="font-display text-[15vw] sm:text-[12vw] lg:text-[8.5rem] xl:text-[9.5rem] leading-[0.88] tracking-[-0.035em] text-dark-brown" data-split data-hero-title>
-                <span class="line-mask"><span>Care for</span></span>
-                <span class="line-mask"><span>your skin,</span></span>
-                <span class="line-mask"><span><em class="text-primary">gently.</em></span></span>
-              </h1>
+            <h1 class="font-display text-[16vw] sm:text-[12vw] lg:text-[9rem] xl:text-[10.5rem] leading-[0.86] tracking-[-0.035em] text-cream" data-split data-hero-title>
+              <span class="line-mask"><span>Care for</span></span>
+              <span class="line-mask"><span>your skin, <em class="text-clay">gently.</em></span></span>
+            </h1>
 
-              <div class="flex flex-col sm:flex-row sm:items-end gap-gutter-lg sm:gap-gutter-xl">
-                <p class="font-body text-body-lg text-on-surface-muted max-w-sm text-pretty" data-reveal>
+            <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-gutter-lg">
+              <div class="flex flex-col sm:flex-row sm:items-center gap-gutter-lg sm:gap-gutter-xl">
+                <p class="font-body text-body-lg text-cream/85 max-w-sm text-pretty leading-relaxed" data-reveal>
                   Trusted essentials for oily, dry and combination skin &mdash; chosen to make your daily routine feel calm, simple and effective.
                 </p>
-                <div class="flex items-center gap-gutter-md shrink-0" data-reveal>
-                  <a href="#selected-products" data-magnetic class="btn-fill group inline-flex items-center gap-gutter-sm bg-primary text-on-primary pl-gutter-lg pr-gutter-sm py-gutter-sm rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-cream">
+                <div class="flex items-center shrink-0" data-reveal>
+                  <a href="#selected-products" data-magnetic class="group inline-flex items-center gap-gutter-sm bg-cream text-dark-brown pl-gutter-lg pr-gutter-sm py-gutter-sm rounded-full transition-colors duration-state-change ease-state-change hover:bg-clay focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cream focus-visible:ring-offset-2 focus-visible:ring-offset-dark-brown">
                     <span class="font-body text-label-lg">Shop the edit</span>
-                    <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-cream text-dark-brown transition-transform duration-state-change ease-state-change group-hover:rotate-[-45deg]">
+                    <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-dark-brown text-cream transition-transform duration-state-change ease-state-change group-hover:rotate-[-45deg]">
                       <span class="material-symbols-outlined icon-light text-title-md" aria-hidden="true">arrow_forward</span>
                     </span>
                   </a>
                 </div>
               </div>
-            </div>
 
-            <div class="lg:col-span-5">
-              <div class="relative overflow-hidden rounded-lg bg-warm-beige aspect-[4/5]" data-hero-media>
-                <img src="/images/banners/skinora-hero-v2.webp" alt="Frosted glass skincare bottles on sage stone plinths in soft morning light" class="absolute inset-0 h-full w-full object-cover" data-hero-image fetchpriority="high">
-                <div class="absolute left-gutter-md bottom-gutter-md right-gutter-md flex items-center justify-between gap-gutter-sm rounded-md bg-cream/80 backdrop-blur-md px-gutter-md py-gutter-sm" data-hero-chip>
-                  <span class="font-body text-body-sm text-dark-brown">Routines for every skin type</span>
-                  <span class="material-symbols-outlined icon-light text-title-md text-primary" aria-hidden="true">spa</span>
-                </div>
-              </div>
+              <a href="#about-skinora" class="group hidden lg:flex relative w-32 h-32 shrink-0 items-center justify-center rounded-full text-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cream" data-hero-badge>
+                <span class="sr-only">Scroll to discover our story</span>
+                <svg viewBox="0 0 100 100" class="absolute inset-0 w-full h-full animate-spin-slow" aria-hidden="true">
+                  <defs><path id="hero-badge-circle" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"></path></defs>
+                  <text class="fill-current font-body uppercase" style="font-size: 9.5px; letter-spacing: 3.2px;">
+                    <textPath href="#hero-badge-circle">Scroll &middot; Discover &middot; Glow &middot;</textPath>
+                  </text>
+                </svg>
+                <span class="inline-flex items-center justify-center w-12 h-12 rounded-full border border-cream/40 transition-colors duration-state-change ease-state-change group-hover:bg-cream group-hover:text-dark-brown">
+                  <span class="material-symbols-outlined icon-light text-title-md animate-nudge" aria-hidden="true">arrow_downward</span>
+                </span>
+              </a>
             </div>
-
           </div>
+        </div>
+
+        <div class="absolute bottom-0 inset-x-0 z-10 h-px bg-cream/15" aria-hidden="true">
+          <div class="h-full w-full origin-left bg-clay" data-hero-progress></div>
         </div>
       </section>
 

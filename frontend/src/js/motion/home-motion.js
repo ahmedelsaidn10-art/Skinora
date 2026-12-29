@@ -37,22 +37,44 @@ function initHeaderVisibility() {
 }
 
 function introTimeline() {
-  const tl = gsap.timeline({ defaults: { ease } });
-  tl.from('#customer-navbar > header', { yPercent: -100, duration: 1.2 }, 0)
-    .fromTo('[data-hero-media]', { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.6, ease: 'expo.inOut' }, 0.1)
-    .from('[data-hero-image]', { scale: 1.35, duration: 2.2 }, 0.1)
-    .to('[data-hero-title] .line-mask > span', { y: 0, duration: 1.4, stagger: 0.12 }, 0.35)
-    .from('[data-hero-chip]', { y: 24, autoAlpha: 0, duration: 1 }, 1.2);
+  const hero = document.querySelector('[data-hero]');
+  if (!hero) return;
 
-  const heroReveals = document.querySelectorAll('section:first-of-type [data-reveal]');
-  tl.to(heroReveals, { autoAlpha: 1, y: 0, duration: 1.2, stagger: 0.1, startAt: { y: 24 } }, 0.7);
+  const tl = gsap.timeline({ defaults: { ease } });
+  tl.fromTo('[data-hero-media]',
+    { clipPath: 'inset(22% 28% 22% 28% round 32px)' },
+    { clipPath: 'inset(0% 0% 0% 0% round 0px)', duration: 1.9, ease: 'expo.inOut' }, 0)
+    .fromTo('[data-hero-image]', { scale: 1.45, filter: 'blur(8px)' }, { scale: 1.06, filter: 'blur(0px)', duration: 2.6 }, 0)
+    .fromTo('#customer-navbar > header',
+      { yPercent: -100, autoAlpha: 0, transition: 'none' },
+      { yPercent: 0, autoAlpha: 1, duration: 1.2, clearProps: 'transform,opacity,visibility,transition' }, 1.1)
+    .to('[data-hero-title] .line-mask > span', { y: 0, duration: 1.5, stagger: 0.14 }, 1.15)
+    .from('[data-hero-badge]', { scale: 0.4, rotate: -90, autoAlpha: 0, duration: 1.4 }, 1.6)
+    .fromTo('[data-hero-progress]', { scaleX: 0 }, { scaleX: 1, duration: 1.8, ease: 'expo.inOut' }, 1.3);
+
+  const heroReveals = hero.querySelectorAll('[data-reveal]');
+  tl.fromTo(heroReveals, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 1.2, stagger: 0.12 }, 1.5);
   heroReveals.forEach((el) => el.setAttribute('data-revealed', ''));
 
-  gsap.to('[data-hero-image]', {
-    yPercent: 12,
-    ease: 'none',
-    scrollTrigger: { trigger: '[data-hero-media]', start: 'top top', end: 'bottom top', scrub: true },
+  const scrollTl = gsap.timeline({
+    scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true },
   });
+  scrollTl
+    .to('[data-hero-image]', { scale: 1.22, yPercent: 10, ease: 'none' }, 0)
+    .to('[data-hero-content]', { yPercent: -18, autoAlpha: 0, ease: 'none' }, 0)
+    .to('[data-hero-media]', { clipPath: 'inset(0% 3% 6% 3% round 40px)', ease: 'none' }, 0);
+
+  if (window.matchMedia('(pointer: fine)').matches) {
+    const drift = hero.querySelector('[data-hero-drift]');
+    const xTo = gsap.quickTo(drift, 'x', { duration: 1.4, ease: 'power3.out' });
+    const yTo = gsap.quickTo(drift, 'y', { duration: 1.4, ease: 'power3.out' });
+    hero.addEventListener('pointermove', (event) => {
+      const rect = hero.getBoundingClientRect();
+      xTo(((event.clientX - rect.left) / rect.width - 0.5) * -28);
+      yTo(((event.clientY - rect.top) / rect.height - 0.5) * -20);
+    });
+    hero.addEventListener('pointerleave', () => { xTo(0); yTo(0); });
+  }
 }
 
 function initScrollReveals() {
