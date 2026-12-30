@@ -192,11 +192,33 @@ function initMagnetic() {
 
 export function animateProductCards(cards) {
   if (reducedMotion() || !cards.length) return;
+  const mediaOf = (card) => card.querySelector('[data-card-media]');
+  const contentOf = (card) => card.querySelector('[data-card-content]');
+
   gsap.set(cards, { autoAlpha: 0, y: 60 });
+  gsap.set(cards.map(mediaOf).filter(Boolean), { clipPath: 'inset(100% 0% 0% 0%)' });
+  gsap.set(cards.map(contentOf).filter(Boolean), { autoAlpha: 0, y: 12 });
+
   ScrollTrigger.batch(cards, {
     start: 'top 92%',
     once: true,
-    onEnter: (batch) => gsap.to(batch, { autoAlpha: 1, y: 0, duration: 1.2, ease, stagger: 0.12 }),
+    onEnter: (batch) => {
+      gsap.to(batch, { autoAlpha: 1, y: 0, duration: 1.2, ease, stagger: 0.12 });
+      gsap.to(batch.map(mediaOf).filter(Boolean), {
+        clipPath: 'inset(0% 0% 0% 0%)',
+        duration: 1.35,
+        ease: 'expo.inOut',
+        stagger: 0.12,
+      });
+      gsap.to(batch.map(contentOf).filter(Boolean), {
+        autoAlpha: 1,
+        y: 0,
+        duration: 0.9,
+        ease,
+        stagger: 0.12,
+        delay: 0.4,
+      });
+    },
   });
   ScrollTrigger.refresh();
 }

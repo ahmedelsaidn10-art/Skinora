@@ -47,7 +47,7 @@ export async function loadHomeProducts() {
     const { items } = await getProducts();
     const homeItems = ['Oily Skin', 'Dry Skin', 'Combination Skin']
       .flatMap((skinType) => items.filter((product) => product.skinType === skinType).slice(0, 2));
-    grid.replaceChildren(...homeItems.map((product) => createProductCard(product, { home: true })));
+    grid.replaceChildren(...homeItems.map((product) => createProductCard(product)));
     syncWishlistProductCards();
   } catch (error) {
     grid.replaceChildren();
