@@ -19,82 +19,186 @@
     <div id="customer-navbar"></div>
 
     <main id="top" class="flex-1 pt-20">
-      <div class="max-w-7xl mx-auto px-page-margin sm:px-gutter-xl pt-gutter-lg">
-        <nav aria-label="Breadcrumb" class="flex items-center gap-gutter-sm font-body text-body-sm text-on-surface-muted">
-          <a href="/" class="hover:text-dark-brown">Home</a><span aria-hidden="true">/</span>
-          <a href="/pages/customer/shop.html" class="hover:text-dark-brown">Shop</a><span aria-hidden="true">/</span>
-          <span id="breadcrumb-product" aria-current="page" class="text-dark-brown">Loading product...</span>
-        </nav>
-      </div>
+      <section class="max-w-7xl mx-auto px-page-margin sm:px-gutter-xl pt-gutter-xl pb-10">
+        <div class="flex flex-col-reverse md:flex-row md:flex-wrap md:items-center md:justify-between gap-gutter-md pb-gutter-xl border-b border-outline-variant">
+          <nav id="product-breadcrumb" aria-label="Breadcrumb" class="flex flex-wrap items-center gap-gutter-sm font-body text-body-md text-on-surface-muted"></nav>
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <div id="stock-pill" class="inline-flex items-center gap-gutter-sm px-3.5 py-1.5 rounded-full bg-cream border border-outline-variant">
+              <span id="stock-dot" class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+              <span id="stock-text" class="font-label text-label-sm text-dark-brown tabular-nums">Loading stock…</span>
+            </div>
+            <a href="/pages/customer/shop.html" class="inline-flex items-center gap-1.5 font-label text-label-lg text-on-surface-muted hover:text-dark-brown transition-colors duration-state-change">
+              <span class="material-symbols-outlined icon-light text-title-md" aria-hidden="true">arrow_back</span>
+              <span>Back to Shop</span>
+            </a>
+          </div>
+        </div>
 
-      <section aria-labelledby="product-title" class="w-full py-section-sm lg:py-section-lg">
-        <div class="max-w-7xl mx-auto px-page-margin sm:px-gutter-xl grid grid-cols-1 lg:grid-cols-2 gap-gutter-xl lg:gap-16 items-start">
-          <div class="lg:sticky lg:top-28">
-            <figure class="overflow-hidden rounded-md bg-warm-beige aspect-[4/5]">
-              <img id="product-main-image" alt="" class="w-full h-full object-cover">
-            </figure>
+        <div class="pt-10 pb-4 flex flex-col items-center text-center gap-gutter-md">
+          <span id="step-badge" class="hidden items-center gap-2 px-4 py-2 rounded-full bg-warm-beige text-dark-brown">
+            <span class="material-symbols-outlined icon-light text-body-md" aria-hidden="true">verified</span>
+            <span id="step-badge-text" class="font-label text-label-sm uppercase"></span>
+          </span>
+          <h1 id="product-title" class="font-headline text-display-sm md:text-display-md text-dark-brown text-balance max-w-4xl">Loading product…</h1>
+          <p id="product-tagline" class="hidden font-body text-body-md md:text-body-lg text-on-surface-muted text-pretty max-w-2xl"></p>
+        </div>
+      </section>
+
+      <section aria-labelledby="product-title" class="max-w-7xl mx-auto px-page-margin sm:px-gutter-xl pb-12">
+        <div id="product-grid" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-stretch">
+
+          <div id="product-left" class="order-3 lg:order-1 lg:col-span-3 flex flex-col justify-between gap-gutter-lg">
+            <article id="actives-card" class="hidden rounded-lg bg-surface-bright border border-outline-variant p-6 flex-col gap-5 flex-1">
+              <div class="flex items-center justify-between gap-2">
+                <span id="active-badge" class="px-3 py-1 rounded-full bg-warm-beige font-label text-label-sm text-dark-brown uppercase">Active 01</span>
+                <span class="font-mono text-mono-sm text-cocoa">Key actives</span>
+              </div>
+              <div class="flex flex-col gap-2">
+                <h2 id="active-title" class="font-headline text-headline-md text-dark-brown"></h2>
+                <span id="active-role" class="font-label text-label-sm text-cocoa uppercase"></span>
+                <p id="active-desc" class="font-body text-body-md text-on-surface-muted text-pretty pt-1"></p>
+              </div>
+              <div id="active-pager" class="mt-auto pt-4 border-t border-outline-variant flex items-center gap-2"></div>
+            </article>
+
+            <div id="profile-card" class="hidden rounded-lg bg-cream border border-outline-variant p-5 flex-col gap-3">
+              <span class="font-label text-label-sm text-on-surface-muted uppercase">Apothecary Profile</span>
+              <dl id="profile-list" class="flex flex-col"></dl>
+            </div>
           </div>
 
-          <div class="flex flex-col gap-gutter-lg">
-            <div class="flex flex-col gap-gutter-md border-b border-outline-variant pb-gutter-lg">
-              <h1 id="product-title" class="font-headline text-headline-lg-mobile md:text-headline-lg text-dark-brown">Loading product...</h1>
-              <p id="product-price" class="font-body text-title-md text-dark-brown tabular-nums"></p>
-              <p id="product-summary" class="font-body text-body-md text-on-surface-muted text-pretty"></p>
+          <div id="stage-column" class="order-1 lg:order-2 lg:col-span-6 flex flex-col gap-gutter-md">
+            <div class="relative flex-1 rounded-xl overflow-hidden bg-warm-beige border border-outline-variant min-h-[360px] lg:min-h-[420px]">
+              <img id="stage-image" class="w-full h-full object-cover" alt="">
             </div>
+            <div id="stage-tabs" class="hidden items-center justify-center gap-2 p-1.5 rounded-full bg-surface-bright border border-outline-variant self-center" role="tablist" aria-label="Product photo views"></div>
+          </div>
 
-            <dl class="grid grid-cols-2 gap-x-gutter-lg gap-y-gutter-md font-body text-body-md">
-              <div><dt class="text-on-surface-muted">Category</dt><dd id="product-type" class="mt-1 text-dark-brown"></dd></div>
-              <div><dt class="text-on-surface-muted">Skin Type</dt><dd id="product-skin-type" class="mt-1 text-dark-brown"></dd></div>
-              <div><dt class="text-on-surface-muted">Key Ingredients</dt><dd id="product-key-ingredients" class="mt-1 text-dark-brown"></dd></div>
-              <div><dt class="text-on-surface-muted">Size</dt><dd id="product-size" class="mt-1 text-dark-brown"></dd></div>
-            </dl>
-
-            <p class="inline-flex items-center gap-gutter-sm font-body text-body-sm text-dark-brown">
-              <span class="w-2 h-2 rounded-full bg-green-700" aria-hidden="true"></span>
-              <span>In Stock (<span id="stock-count">0</span> available)</span>
-            </p>
-
-            <div class="flex flex-col sm:flex-row gap-gutter-md">
-              <div class="inline-flex h-12 items-center border border-outline-variant rounded bg-white" aria-label="Quantity">
-                <button type="button" id="quantity-decrease" class="w-12 h-full inline-flex items-center justify-center hover:bg-warm-beige focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded" aria-label="Decrease quantity"><span class="material-symbols-outlined icon-light">remove</span></button>
-                <output id="quantity-value" for="quantity-decrease quantity-increase" class="w-10 text-center font-body text-body-md tabular-nums" aria-live="polite">1</output>
-                <button type="button" id="quantity-increase" class="w-12 h-full inline-flex items-center justify-center hover:bg-warm-beige focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded" aria-label="Increase quantity"><span class="material-symbols-outlined icon-light">add</span></button>
+          <div id="buy-bar" class="order-2 lg:order-4 lg:col-span-12 mt-gutter-xl rounded-xl bg-surface-bright border border-outline-variant p-6 flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-6">
+              <div class="flex flex-col gap-1">
+                <div class="flex items-baseline gap-3">
+                  <span id="buy-price" class="font-headline text-headline-lg text-dark-brown tabular-nums"></span>
+                  <span id="buy-size" class="font-body text-body-md text-on-surface-muted"></span>
+                </div>
+                <div id="buy-callouts" class="flex flex-wrap items-center gap-5 text-on-surface-muted">
+                  <span id="buy-authenticity" class="hidden items-center gap-1.5 font-body text-body-md">
+                    <span class="material-symbols-outlined icon-light text-title-md" aria-hidden="true">verified</span>
+                    <span id="buy-authenticity-text"></span>
+                  </span>
+                  <span id="buy-delivery" class="hidden items-center gap-1.5 font-body text-body-md">
+                    <span class="material-symbols-outlined icon-light text-title-md" aria-hidden="true">local_shipping</span>
+                    <span id="buy-delivery-text"></span>
+                  </span>
+                </div>
               </div>
-              <button type="button" id="add-product-to-cart" class="flex-1 min-h-12 inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 rounded px-gutter-xl font-body text-label-lg transition-colors">
-                <span class="material-symbols-outlined icon-light" aria-hidden="true">shopping_bag</span><span id="add-cart-label">Add to Cart</span>
-              </button>
-              <button type="button" id="product-wishlist-toggle" class="w-12 h-12 shrink-0 inline-flex items-center justify-center border border-outline-variant rounded text-dark-brown hover:bg-warm-beige focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" aria-label="Add to wishlist" aria-pressed="false">
-                <span class="material-symbols-outlined icon-light">favorite</span>
-              </button>
+
+              <div class="flex flex-wrap items-center gap-gutter-md w-full lg:w-auto">
+                <div class="order-1 inline-flex items-center justify-between gap-4 px-4 h-12 rounded-full border border-outline-variant bg-cream" aria-label="Quantity">
+                  <button type="button" id="quantity-decrease" class="inline-flex items-center justify-center w-7 h-7 rounded-full text-dark-brown hover:bg-warm-beige focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" aria-label="Decrease quantity">
+                    <span class="material-symbols-outlined icon-light text-title-md" aria-hidden="true">remove</span>
+                  </button>
+                  <output id="quantity-value" for="quantity-decrease quantity-increase" class="font-label text-label-lg text-dark-brown tabular-nums min-w-[1.5rem] text-center" aria-live="polite">1</output>
+                  <button type="button" id="quantity-increase" class="inline-flex items-center justify-center w-7 h-7 rounded-full text-dark-brown hover:bg-warm-beige focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" aria-label="Increase quantity">
+                    <span class="material-symbols-outlined icon-light text-title-md" aria-hidden="true">add</span>
+                  </button>
+                </div>
+                <button type="button" id="add-product-to-cart" class="order-3 lg:order-2 w-full lg:w-auto lg:flex-initial inline-flex items-center justify-center gap-2.5 px-6 lg:px-8 h-12 rounded-full bg-ink text-cream hover:bg-ink-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change">
+                  <span class="material-symbols-outlined icon-light text-title-md" aria-hidden="true">shopping_bag</span>
+                  <span id="add-cart-label" class="font-label text-label-lg tabular-nums whitespace-nowrap">Add to Bag</span>
+                </button>
+                <button type="button" id="product-wishlist-toggle" class="order-2 lg:order-3 inline-flex items-center justify-center w-12 h-12 rounded-full border border-outline-variant bg-surface-bright text-dark-brown hover:bg-warm-beige focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" aria-label="Add to wishlist" aria-pressed="false">
+                  <span id="wishlist-icon" class="material-symbols-outlined icon-light text-title-lg" aria-hidden="true">favorite</span>
+                </button>
+              </div>
+            </div>
+            <div id="product-feedback" class="hidden items-center justify-between gap-3 px-4 py-3 rounded-lg bg-warm-beige text-dark-brown" role="status" aria-live="polite">
+              <div class="flex items-center gap-2">
+                <span id="feedback-icon" class="material-symbols-outlined icon-light text-title-md" aria-hidden="true">check_circle</span>
+                <span id="feedback-text" class="font-label text-label-lg"></span>
+              </div>
+              <a id="feedback-link" href="/pages/customer/cart.html" class="hidden font-label text-label-lg underline">View Bag</a>
+            </div>
+          </div>
+
+          <div id="product-right" class="order-4 lg:order-3 lg:col-span-3 flex flex-col justify-between gap-gutter-lg">
+            <div id="routine-card" class="hidden rounded-lg bg-ink text-cream p-6 flex-col gap-5 flex-1">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm text-accent uppercase">Daily Ritual Fit</span>
+                <span class="material-symbols-outlined icon-light text-title-lg text-accent" aria-hidden="true">science</span>
+              </div>
+              <h3 id="routine-title" class="font-headline text-headline-md text-cream">Where it sits in your routine.</h3>
+              <div id="routine-steps" class="flex flex-col gap-3 pt-1"></div>
             </div>
 
-            <p id="product-feedback" class="min-h-5 font-body text-body-sm text-on-surface-muted" role="status" aria-live="polite"></p>
+            <div id="compat-card" class="hidden rounded-lg bg-cream border border-outline-variant p-5 flex-col gap-3">
+              <span class="font-label text-label-sm text-on-surface-muted uppercase">Skin Compatibility</span>
+              <div id="compat-chips" class="flex flex-wrap gap-2"></div>
+            </div>
           </div>
         </div>
       </section>
 
-      <section class="w-full bg-warm-beige py-section-sm lg:py-section-lg" aria-labelledby="additional-info-title">
-        <div class="max-w-4xl mx-auto px-page-margin sm:px-gutter-xl">
-          <h2 id="additional-info-title" class="font-headline text-headline-lg-mobile md:text-headline-lg text-dark-brown mb-gutter-lg">Additional Information</h2>
-          <div class="divide-y divide-outline-variant border-y border-outline-variant">
-            <details class="group py-gutter-md" open>
-              <summary class="flex cursor-pointer list-none items-center justify-between gap-gutter-md font-body text-label-lg text-dark-brown"><span>Product Description</span><span class="material-symbols-outlined icon-light transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span></summary>
-              <div class="pt-gutter-md flex flex-col gap-gutter-sm font-body text-body-md text-on-surface-muted text-pretty">
-                <p id="product-detail-description"></p>
-                <p id="product-detail-ingredients"></p>
-              </div>
-            </details>
-            <details class="group py-gutter-md">
-              <summary class="flex cursor-pointer list-none items-center justify-between gap-gutter-md font-body text-label-lg text-dark-brown"><span>How to Use</span><span class="material-symbols-outlined icon-light transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span></summary>
-              <p class="pt-gutter-md font-body text-body-md text-on-surface-muted">Follow the product directions shown on its packaging.</p>
-            </details>
-            <details class="group py-gutter-md">
-              <summary class="flex cursor-pointer list-none items-center justify-between gap-gutter-md font-body text-label-lg text-dark-brown"><span>Shipping Information</span><span class="material-symbols-outlined icon-light transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span></summary>
-              <p class="pt-gutter-md font-body text-body-md text-on-surface-muted">Orders are carefully packed and delivered across Egypt. A flat delivery fee of EGP 70 applies to each order.</p>
-            </details>
+      <section id="dossier-section" class="hidden bg-warm-beige py-section-sm lg:py-16 border-y border-outline-variant">
+        <div class="max-w-7xl mx-auto px-page-margin sm:px-gutter-xl flex flex-col gap-gutter-xl">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div class="flex flex-col gap-2">
+              <span class="font-label text-label-sm text-on-surface-muted uppercase">Apothecary Dossier</span>
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-dark-brown">Inside the bottle <em class="italic">&amp;</em> your ritual.</h2>
+            </div>
+            <p class="font-body text-body-md text-on-surface-muted max-w-md">Everything you need to know about texture, layering order, and active concentrations — without the guesswork.</p>
           </div>
-          <a href="/pages/customer/shop.html" class="mt-gutter-xl inline-flex items-center gap-gutter-xs font-body text-label-lg text-dark-brown hover:underline underline-offset-4"><span class="material-symbols-outlined icon-light" aria-hidden="true">arrow_back</span>Back to Shop</a>
+          <div class="w-full">
+            <div id="dossier-tabs" class="grid grid-cols-2 md:inline-flex md:flex-wrap items-center gap-1.5 md:gap-2 p-1.5 rounded-2xl md:rounded-full bg-surface-bright border border-outline-variant mb-6" role="tablist" aria-label="Product dossier sections"></div>
+
+            <div id="panel-formula" class="hidden rounded-xl bg-surface-bright border border-outline-variant p-6 md:p-8" role="tabpanel" aria-labelledby="tab-formula">
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-7 flex flex-col gap-4">
+                  <h3 id="formula-title" class="font-headline text-headline-md text-dark-brown"></h3>
+                  <p id="formula-body" class="font-body text-body-lg text-on-surface-muted text-pretty"></p>
+                  <div id="formula-badges" class="flex flex-wrap gap-2 pt-2"></div>
+                </div>
+                <div id="formula-feel" class="lg:col-span-5 flex flex-col gap-5 p-6 rounded-lg bg-cream border border-outline-variant"></div>
+              </div>
+            </div>
+
+            <div id="panel-layering" class="hidden rounded-xl bg-surface-bright border border-outline-variant p-6 md:p-8" role="tabpanel" aria-labelledby="tab-layering">
+              <div id="layering-steps" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+            </div>
+
+            <div id="panel-inci" class="hidden rounded-xl bg-surface-bright border border-outline-variant p-6 md:p-8 flex-col gap-4" role="tabpanel" aria-labelledby="tab-inci">
+              <h3 class="font-headline text-headline-md text-dark-brown">Complete Ingredient List</h3>
+              <p id="inci-text" class="font-mono text-mono-sm text-on-surface-muted leading-relaxed"></p>
+            </div>
+
+            <div id="panel-shipping" class="hidden rounded-xl bg-surface-bright border border-outline-variant p-6 md:p-8" role="tabpanel" aria-labelledby="tab-shipping">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div id="shipping-info-block" class="hidden flex-col gap-2">
+                  <h3 class="font-headline text-headline-md text-dark-brown">Delivery &amp; Packaging</h3>
+                  <p id="shipping-info" class="font-body text-body-md text-on-surface-muted"></p>
+                </div>
+                <div id="storage-note-block" class="hidden flex-col gap-2">
+                  <h3 class="font-headline text-headline-md text-dark-brown">Storage Note</h3>
+                  <p id="storage-note" class="font-body text-body-md text-on-surface-muted"></p>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
+      </section>
+
+      <section id="pairs-section" class="hidden max-w-7xl mx-auto px-page-margin sm:px-gutter-xl py-section-sm lg:py-16 flex flex-col gap-gutter-xl">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md">
+          <div class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-on-surface-muted uppercase">Complete the ritual</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-dark-brown">Pairs seamlessly with</h2>
+          </div>
+          <a id="pairs-link" href="/pages/customer/shop.html" class="inline-flex items-center gap-1.5 font-label text-label-lg text-dark-brown hover:text-primary transition-colors duration-state-change">
+            <span id="pairs-link-text">Explore the edit</span>
+            <span class="material-symbols-outlined icon-light text-title-md" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+        <div id="pairs-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch"></div>
       </section>
     </main>
     <div id="customer-footer"></div>
