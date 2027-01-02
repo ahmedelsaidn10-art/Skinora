@@ -4,6 +4,10 @@ export function getAdminProducts() {
   return apiRequest('/admin/products');
 }
 
+export function getAdminImages() {
+  return apiRequest('/admin/products/images');
+}
+
 export function getAdminProduct(slug) {
   return apiRequest(`/admin/products/${encodeURIComponent(slug)}`);
 }
