@@ -6,6 +6,31 @@ from app.core.errors import ApiError
 from app.features.products import repository
 
 
+def _serialize_editorial(product):
+    """Editorial product-page content. Empty values are returned as-is so the
+    storefront can skip the blocks the administrator has not filled in."""
+    details = product.page_details if isinstance(product.page_details, dict) else {}
+    formula = details.get("formula") if isinstance(details.get("formula"), dict) else {}
+    routine = details.get("routine") if isinstance(details.get("routine"), dict) else {}
+    return {
+        "titleAccent": product.title_accent,
+        "tagline": product.tagline,
+        "stepBadge": product.step_badge,
+        "authenticityNote": product.authenticity_note,
+        "deliveryNote": product.delivery_note,
+        "textureImage": product.texture_image,
+        "actives": details.get("actives") or [],
+        "profile": details.get("profile") or [],
+        "routine": routine,
+        "compatibility": details.get("compatibility") or [],
+        "formula": formula,
+        "layering": details.get("layering") or [],
+        "inci": details.get("inci") or "",
+        "deliveryInfo": details.get("deliveryInfo") or "",
+        "storageNote": details.get("storageNote") or "",
+    }
+
+
 def _serialize_product(product):
     primary_image = next((image for image in product.images if image.is_primary), None)
     image = primary_image or (product.images[0] if product.images else None)
@@ -29,6 +54,7 @@ def _serialize_product(product):
             for item in product.images
         ],
         "createdAt": product.created_at.isoformat() if product.created_at else None,
+        "editorial": _serialize_editorial(product),
     }
 
 

@@ -30,6 +30,11 @@ def create_product():
     return _authenticated(lambda admin_id: controller.create_admin_product(admin_id, payload))
 
 
+@admin_products_bp.get("/images")
+def list_images():
+    return _authenticated(controller.list_admin_images)
+
+
 @admin_products_bp.get("/<string:slug>")
 def get_product(slug):
     return _authenticated(lambda admin_id: controller.get_admin_product(admin_id, slug.strip().lower()))

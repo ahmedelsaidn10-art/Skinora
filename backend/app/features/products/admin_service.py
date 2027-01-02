@@ -34,6 +34,23 @@ def list_products(admin_id):
     return {"items": items, "count": len(items)}
 
 
+def list_images(admin_id):
+    _admin(admin_id)
+    public_root = _public_root()
+    root = public_root / "images" / "products"
+    items = []
+    if root.is_dir():
+        for path in sorted(root.rglob("*")):
+            if not path.is_file() or path.suffix.lower() not in IMAGE_EXTENSIONS:
+                continue
+            items.append({
+                "path": f"/{path.relative_to(public_root).as_posix()}",
+                "folder": path.parent.name,
+                "name": path.stem,
+            })
+    return {"items": items, "count": len(items)}
+
+
 def get_product(admin_id, slug):
     _admin(admin_id)
     product = repository.find_admin_product(slug)
@@ -53,6 +70,161 @@ def _required_text(payload, key, label, limit):
     if not value or len(value) > limit:
         raise ApiError(f"Enter a {label} no longer than {limit} characters.", "INVALID_PRODUCT", 400)
     return value
+
+
+IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp"}
+
+
+def _public_root():
+    project_root = Path(current_app.root_path).parents[1]
+    return (project_root / "frontend" / "public").resolve()
+
+
+def _product_image_path(raw_image, public_root):
+    image = str(raw_image or "").strip()
+    if not image.startswith("/images/products/") or ".." in Path(image).parts:
+        raise ApiError("Choose product images from the store image collections.", "INVALID_IMAGES", 400)
+    image_file = (public_root / image.lstrip("/")).resolve()
+    if not image_file.is_relative_to(public_root) or not image_file.is_file():
+        raise ApiError("One of the selected product images could not be found.", "INVALID_IMAGES", 400)
+    return image
+
+
+def _optional_text(raw, label, limit):
+    if raw in (None, ""):
+        return None
+    value = str(raw).strip()
+    if len(value) > limit:
+        raise ApiError(f"{label} must be {limit} characters or fewer.", "INVALID_PRODUCT", 400)
+    return value or None
+
+
+def _editorial_list(raw, limit, label):
+    if raw in (None, ""):
+        return []
+    if not isinstance(raw, list):
+        raise ApiError(f"{label} must be sent as a list.", "INVALID_PRODUCT", 400)
+    if len(raw) > limit:
+        raise ApiError(f"Add at most {limit} {label.lower()}.", "INVALID_PRODUCT", 400)
+    return raw
+
+
+def _editorial_text(item, key, label, limit, required=False):
+    value = str((item or {}).get(key) or "").strip()
+    if required and not value:
+        raise ApiError(f"Every entry needs a {label}.", "INVALID_PRODUCT", 400)
+    if len(value) > limit:
+        raise ApiError(f"{label.capitalize()} must be {limit} characters or fewer.", "INVALID_PRODUCT", 400)
+    return value
+
+
+def _validated_editorial(payload, public_root):
+    """Optional product-page content. Anything left blank stays empty and the
+    storefront simply does not render that block."""
+    raw = payload.get("editorial")
+    if raw in (None, ""):
+        raw = {}
+    if not isinstance(raw, dict):
+        raise ApiError("Send the product page details as an object.", "INVALID_PRODUCT", 400)
+
+    actives = []
+    for item in _editorial_list(raw.get("actives"), 6, "Active ingredients"):
+        if not isinstance(item, dict):
+            raise ApiError("Each active ingredient needs a name.", "INVALID_PRODUCT", 400)
+        actives.append({
+            "name": _editorial_text(item, "name", "name", 80, required=True),
+            "role": _editorial_text(item, "role", "role", 80),
+            "description": _editorial_text(item, "description", "description", 400),
+        })
+
+    profile = []
+    for item in _editorial_list(raw.get("profile"), 8, "Profile facts"):
+        if not isinstance(item, dict):
+            raise ApiError("Each profile fact needs a label and a value.", "INVALID_PRODUCT", 400)
+        label = _editorial_text(item, "label", "label", 60, required=True)
+        profile.append({"label": label, "value": _editorial_text(item, "value", "value", 120, required=True)})
+
+    compatibility = [
+        str(chip or "").strip()[:60]
+        for chip in _editorial_list(raw.get("compatibility"), 8, "Compatibility chips")
+        if str(chip or "").strip()
+    ]
+
+    routine_raw = raw.get("routine") if isinstance(raw.get("routine"), dict) else {}
+    routine_steps = []
+    for item in _editorial_list(routine_raw.get("steps"), 6, "Routine steps"):
+        if not isinstance(item, dict):
+            raise ApiError("Each routine step needs a title.", "INVALID_PRODUCT", 400)
+        routine_steps.append({
+            "title": _editorial_text(item, "title", "title", 100, required=True),
+            "current": bool(item.get("current")),
+        })
+    routine = {
+        "title": _optional_text(routine_raw.get("title"), "Routine heading", 140),
+        "steps": routine_steps,
+    }
+
+    formula_raw = raw.get("formula") if isinstance(raw.get("formula"), dict) else {}
+    feel = []
+    for item in _editorial_list(formula_raw.get("feel"), 6, "Formula feel metrics"):
+        if not isinstance(item, dict):
+            raise ApiError("Each feel metric needs a label.", "INVALID_PRODUCT", 400)
+        try:
+            percent = int(item.get("percent") or 0)
+        except (TypeError, ValueError):
+            raise ApiError("Feel metric strength must be a whole number from 0 to 100.", "INVALID_PRODUCT", 400)
+        if percent < 0 or percent > 100:
+            raise ApiError("Feel metric strength must be a whole number from 0 to 100.", "INVALID_PRODUCT", 400)
+        feel.append({
+            "label": _editorial_text(item, "label", "label", 60, required=True),
+            "value": _editorial_text(item, "value", "value", 60),
+            "percent": percent,
+        })
+    formula = {
+        "title": _optional_text(formula_raw.get("title"), "Formula heading", 180),
+        "body": _optional_text(formula_raw.get("body"), "Formula description", 2500),
+        "badges": [
+            str(badge or "").strip()[:60]
+            for badge in _editorial_list(formula_raw.get("badges"), 8, "Formula badges")
+            if str(badge or "").strip()
+        ],
+        "feel": feel,
+    }
+
+    layering = []
+    for item in _editorial_list(raw.get("layering"), 4, "Layering steps"):
+        if not isinstance(item, dict):
+            raise ApiError("Each layering step needs a title.", "INVALID_PRODUCT", 400)
+        layering.append({
+            "step": _editorial_text(item, "step", "step label", 40),
+            "title": _editorial_text(item, "title", "title", 100, required=True),
+            "body": _editorial_text(item, "body", "description", 500),
+            "icon": _editorial_text(item, "icon", "icon", 40),
+            "current": bool(item.get("current")),
+        })
+
+    texture_raw = raw.get("textureImage")
+    texture_image = _product_image_path(texture_raw, public_root) if str(texture_raw or "").strip() else None
+
+    return {
+        "title_accent": _optional_text(raw.get("titleAccent"), "Title accent", 120),
+        "tagline": _optional_text(raw.get("tagline"), "Tagline", 400),
+        "step_badge": _optional_text(raw.get("stepBadge"), "Step badge", 160),
+        "authenticity_note": _optional_text(raw.get("authenticityNote"), "Authenticity note", 160),
+        "delivery_note": _optional_text(raw.get("deliveryNote"), "Delivery note", 160),
+        "texture_image": texture_image,
+        "page_details": {
+            "actives": actives,
+            "profile": profile,
+            "routine": routine,
+            "compatibility": compatibility,
+            "formula": formula,
+            "layering": layering,
+            "inci": _optional_text(raw.get("inci"), "Ingredient list", 4000) or "",
+            "deliveryInfo": _optional_text(raw.get("deliveryInfo"), "Delivery details", 1500) or "",
+            "storageNote": _optional_text(raw.get("storageNote"), "Storage note", 1500) or "",
+        },
+    }
 
 
 def _validated_payload(payload):
@@ -87,17 +259,12 @@ def _validated_payload(payload):
     if not isinstance(raw_images, list) or len(raw_images) > 12:
         raise ApiError("Choose a main product image and up to 11 gallery images.", "INVALID_IMAGES", 400)
     images = []
-    project_root = Path(current_app.root_path).parents[1]
-    public_root = (project_root / "frontend" / "public").resolve()
+    public_root = _public_root()
     for raw_image in raw_images:
-        image = str(raw_image or "").strip()
-        if not image.startswith("/images/products/") or ".." in Path(image).parts:
-            raise ApiError("Choose product images from the store image collections.", "INVALID_IMAGES", 400)
-        image_file = (public_root / image.lstrip("/")).resolve()
-        if not image_file.is_relative_to(public_root) or not image_file.is_file():
-            raise ApiError("One of the selected product images could not be found.", "INVALID_IMAGES", 400)
+        image = _product_image_path(raw_image, public_root)
         if image not in images:
             images.append(image)
+    editorial = _validated_editorial(payload, public_root)
 
     is_featured = payload.get("isFeatured", False)
     if not isinstance(is_featured, bool):
@@ -114,6 +281,7 @@ def _validated_payload(payload):
         "stock": stock,
         "images": images,
         "is_featured": is_featured,
+        **editorial,
     }
 
 
@@ -126,6 +294,13 @@ def _apply_data(product, data):
     product.size = data["size"]
     product.category = data["category"]
     product.is_featured = data["is_featured"]
+    product.title_accent = data["title_accent"]
+    product.tagline = data["tagline"]
+    product.step_badge = data["step_badge"]
+    product.authenticity_note = data["authenticity_note"]
+    product.delivery_note = data["delivery_note"]
+    product.texture_image = data["texture_image"]
+    product.page_details = data["page_details"]
     existing_images = {image.image_path: image for image in product.images}
     updated_images = []
     for index, path in enumerate(data["images"]):

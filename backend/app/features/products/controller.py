@@ -26,6 +26,14 @@ def _run_admin(action, status_code=200):
         return error_response(exc.message, exc.code, exc.status_code)
 
 
+def list_admin_images(admin_id):
+    from app.features.products import admin_service
+    try:
+        return success_response("Product images loaded.", admin_service.list_images(admin_id))
+    except ApiError as exc:
+        return error_response(exc.message, exc.code, exc.status_code)
+
+
 def list_admin_products(admin_id):
     from app.features.products import admin_service
     return _run_admin(lambda: admin_service.list_products(admin_id))

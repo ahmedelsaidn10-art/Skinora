@@ -17,6 +17,15 @@ class Product(db.Model):
     skin_type = db.Column(db.String(120), nullable=True)
     key_ingredients = db.Column(db.String(255), nullable=True)
     size = db.Column(db.String(80), nullable=True)
+    # Editorial product-page fields. Every one is optional: the storefront renders
+    # a block only when the administrator has filled it in.
+    title_accent = db.Column(db.String(120), nullable=True)
+    tagline = db.Column(db.String(400), nullable=True)
+    step_badge = db.Column(db.String(160), nullable=True)
+    authenticity_note = db.Column(db.String(160), nullable=True)
+    delivery_note = db.Column(db.String(160), nullable=True)
+    texture_image = db.Column(db.String(500), nullable=True)
+    page_details = db.Column(db.JSON, nullable=True)
     stock_quantity = db.Column(db.Integer, nullable=False, default=0, server_default="0")
     is_featured = db.Column(db.Boolean, nullable=False, default=False, server_default=db.false())
     is_active = db.Column(db.Boolean, nullable=False, default=True, server_default=db.true())
