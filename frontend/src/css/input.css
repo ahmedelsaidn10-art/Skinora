@@ -21,6 +21,12 @@
   --color-outline: #9fb0a2;
   --color-outline-variant: #cfdacb;
   --color-error: #93000a;
+  --color-ink: #0e1d13;
+  --color-ink-soft: #233227;
+  --color-sage-wash: #dce3d8;
+  --color-success: #2e6f40;
+  --color-accent: #c68b67;
+  --color-cocoa: #845333;
   --color-on-error: #ffffff;
 
   --radius-sm: 6px;
@@ -64,6 +70,14 @@
   --text-headline-lg-mobile--line-height: 1.05;
   --text-headline-lg-mobile--letter-spacing: -0.015em;
   --text-headline-lg-mobile--font-weight: 400;
+  --text-display-md: 56px;
+  --text-display-md--line-height: 1.1;
+  --text-display-md--letter-spacing: -0.02em;
+  --text-display-md--font-weight: 400;
+  --text-display-sm: 32px;
+  --text-display-sm--line-height: 1.18;
+  --text-display-sm--letter-spacing: -0.015em;
+  --text-display-sm--font-weight: 400;
   --text-headline-md: 30px;
   --text-headline-md--line-height: 1.15;
   --text-headline-md--letter-spacing: -0.01em;
